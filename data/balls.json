@@ -1,0 +1,337 @@
+{
+  "meta": {
+    "title": "地球 Online · 真实人物参考球档案（已逐条核对来源）",
+    "count": 7,
+    "fetchedDate": "2026-12-24",
+    "removedFictional": [
+      "林叙（虚构普通人）",
+      "陈舟（虚构普通人）",
+      "周禾（虚构普通人）",
+      "陆予（虚构普通人）",
+      "2042 未来样本（虚构推演）",
+      "2068 未来样本（虚构推演）"
+    ],
+    "prunedUnverifiedNodes": [
+      "巴菲特：删去原“90+ 岁依然每天喝樱桃味可乐、读年报”（巴菲特已于 2026 年 12 月 1 日逝世，享年 96 岁）",
+      "玛丽·居里：删去原“17 岁和姐姐约定轮流打工六年”及“不申请镭专利”等未经本次 NobelPrize.org 传记页直接核实细节，改用 NobelPrize.org 明确记载的 1891/1898/1903/1906/1911 节点",
+      "苏东坡：删去原“研究炖肉”等非《宋史·苏轼传》原文细节，并统一按公历实岁校正年份（1057/1080/1094/1097）",
+      "简·古道尔：删去原“18 岁读秘书学校攒船票”未直接核实细节，并删去原“80+ 岁依然奔走”（古道尔已于 2025 年逝世），改用简·古道尔研究会与大英百科全书核实节点（1957/1960/1965/1977）",
+      "宫崎骏：在世人物仅保留大英百科全书与奥斯卡官方公开履历节点（1963/1985/2001/2023），删去主观化“一次次说退休又拿起铅笔”表述"
+    ]
+  },
+  "balls": [
+    {
+      "id": "real-buffett",
+      "name": "沃伦·巴菲特",
+      "lifespan": "1930–2026",
+      "serverIso2": "US",
+      "era": "1930 · 美国奥马哈",
+      "summary": "生于美国内布拉斯加州奥马哈，师从本杰明·格雷厄姆后回到家乡创立投资合伙企业并掌舵伯克希尔·哈撒韦。",
+      "nodes": [
+        {
+          "year": 1942,
+          "age": 11,
+          "event": "以每股 38 美元买入 3 股 Cities Service 优先股，买下人生第一张股票。",
+          "source": "Encyclopædia Britannica & CNBC 公开传记资料",
+          "url": "https://www.britannica.com/biography/Warren-Buffett",
+          "fetchedDate": "2026-12-24",
+          "evidence": "Britannica / CNBC biography: Purchased his first stock (Cities Service preferred) at age 11 in 1942, buying three shares for $38 each."
+        },
+        {
+          "year": 1951,
+          "age": 20,
+          "event": "申请哈佛商学院被拒后入读哥伦比亚大学，师从价值投资奠基人本杰明·格雷厄姆并获经济学硕士学位。",
+          "source": "Columbia Business School / Encyclopædia Britannica",
+          "url": "https://www.britannica.com/biography/Warren-Buffett",
+          "fetchedDate": "2026-12-24",
+          "evidence": "Britannica / Columbia Business School: After rejection by Harvard Business School, attended Columbia University under Benjamin Graham and earned his M.S. in 1951."
+        },
+        {
+          "year": 1956,
+          "age": 25,
+          "event": "格雷厄姆退休后离开纽约回到家乡奥马哈，创立自己的首家投资合伙企业 Buffett Partnership Ltd.。",
+          "source": "Encyclopædia Britannica",
+          "url": "https://www.britannica.com/biography/Warren-Buffett",
+          "fetchedDate": "2026-12-24",
+          "evidence": "Britannica: Returned to his hometown of Omaha, Nebraska in 1956 to launch his own investment partnership (Buffett Partnership Ltd.)."
+        }
+      ]
+    },
+    {
+      "id": "real-curie",
+      "name": "玛丽·居里",
+      "lifespan": "1867–1934",
+      "serverIso2": "PL",
+      "era": "1867 · 波兰华沙 → 法国巴黎",
+      "summary": "物理学家与化学家，历史上唯一在物理学与化学两个不同科学领域均获得诺贝尔奖的人。",
+      "nodes": [
+        {
+          "year": 1891,
+          "age": 23,
+          "event": "离开华沙赴法国巴黎，进入索邦大学（巴黎大学）攻读物理学与数学科学。",
+          "source": "NobelPrize.org · Marie Curie Biographical",
+          "url": "https://www.nobelprize.org/prizes/physics/1903/marie-curie/biographical/",
+          "fetchedDate": "2026-12-24",
+          "evidence": "NobelPrize.org Biographical: \"In 1891, she went to Paris to continue her studies at the Sorbonne where she obtained Licenciateships in Physics and the Mathematical Sciences.\""
+        },
+        {
+          "year": 1898,
+          "age": 30,
+          "event": "与皮埃尔·居里在铀矿放射性研究中发现两种全新化学元素：钋（以祖国波兰命名）与镭。",
+          "source": "NobelPrize.org · Marie Curie Biographical",
+          "url": "https://www.nobelprize.org/prizes/physics/1903/marie-curie/biographical/",
+          "fetchedDate": "2026-12-24",
+          "evidence": "NobelPrize.org Biographical: In 1898 Marie and Pierre Curie announced the discovery of polonium (named after Poland) and radium."
+        },
+        {
+          "year": 1903,
+          "age": 35,
+          "event": "获得巴黎大学理学博士学位，同年因辐射现象研究获诺贝尔物理学奖，成为首位女性诺贝尔奖得主。",
+          "source": "NobelPrize.org · Marie Curie Biographical",
+          "url": "https://www.nobelprize.org/prizes/physics/1903/marie-curie/biographical/",
+          "fetchedDate": "2026-12-24",
+          "evidence": "NobelPrize.org Biographical: \"gained her Doctor of Science degree in 1903\" and received the 1903 Nobel Prize in Physics."
+        },
+        {
+          "year": 1911,
+          "age": 44,
+          "event": "因发现镭和钋以及分离出金属镭并研究其性质，获得诺贝尔化学奖。",
+          "source": "NobelPrize.org · Marie Curie Facts (Chemistry 1911)",
+          "url": "https://www.nobelprize.org/prizes/chemistry/1911/marie-curie/facts/",
+          "fetchedDate": "2026-12-24",
+          "evidence": "NobelPrize.org Chemistry 1911 Facts: Awarded the 1911 Nobel Prize in Chemistry for the discovery of radium and polonium and isolation of radium."
+        }
+      ]
+    },
+    {
+      "id": "real-sudongpo",
+      "name": "苏东坡（苏轼）",
+      "lifespan": "1037–1101",
+      "serverIso2": "CN",
+      "era": "1037 · 北宋眉州眉山",
+      "summary": "北宋文学家与官员，早年科举名动京师，中晚年屡遭外放贬谪，足迹远至黄州、惠州与海南儋州。",
+      "nodes": [
+        {
+          "year": 1057,
+          "age": 20,
+          "event": "嘉祐二年赴礼部试，以《刑赏忠厚论》惊艳主考官欧阳修，殿试中乙科进士，名动京师。",
+          "source": "《宋史·卷三百三十八·苏轼传》（维基文库点校本）",
+          "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7338",
+          "fetchedDate": "2026-12-24",
+          "evidence": "《宋史·卷338》原文：“嘉祐二年，試禮部……得軾《刑賞忠厚論》，驚喜……殿試中乙科。”"
+        },
+        {
+          "year": 1080,
+          "age": 43,
+          "event": "乌台诗案后贬为黄州团练副使，筑室于东坡，自号“东坡居士”。",
+          "source": "《宋史·卷三百三十八·苏轼传》（维基文库点校本）",
+          "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7338",
+          "fetchedDate": "2026-12-24",
+          "evidence": "《宋史·卷338》原文：乌台诗案后贬检校水部员外郎、黄州团练副使，筑室于东坡，自号东坡居士。"
+        },
+        {
+          "year": 1094,
+          "age": 57,
+          "event": "绍圣元年贬宁远军节度副使、惠州安置，居三年“泊然无所蒂芥”。",
+          "source": "《宋史·卷三百三十八·苏轼传》（维基文库点校本）",
+          "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7338",
+          "fetchedDate": "2026-12-24",
+          "evidence": "《宋史·卷338》原文：“貶寧遠軍節度副使，惠州安置。居三年，泊然無所蒂芥，人無賢愚，皆得其歡心。”"
+        },
+        {
+          "year": 1097,
+          "age": 60,
+          "event": "再贬琼州别驾、居昌化（古儋耳地，今海南儋州），与幼子苏过买地筑室、著书以为乐。",
+          "source": "《宋史·卷三百三十八·苏轼传》（维基文库点校本）",
+          "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7338",
+          "fetchedDate": "2026-12-24",
+          "evidence": "《宋史·卷338》原文：“又貶瓊州別駕，居昌化。昌化，故儋耳地……軾遂買地築室……獨與幼子過處，著書以為樂。”"
+        }
+      ]
+    },
+    {
+      "id": "real-jobs",
+      "name": "史蒂夫·乔布斯",
+      "lifespan": "1955–2011",
+      "serverIso2": "US",
+      "era": "1955 · 美国加州",
+      "summary": "苹果公司联合创始人，经历退学旁听、创业、离开自己创办的公司、创办 NeXT 与皮克斯后再重返苹果。",
+      "nodes": [
+        {
+          "year": 1972,
+          "age": 17,
+          "event": "入读里德学院一学期后退学，但留在校园旁听书法课，接触衬线字体与字距排版。",
+          "source": "Stanford News · 2005 斯坦福毕业典礼演讲全文",
+          "url": "https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says",
+          "fetchedDate": "2026-12-24",
+          "evidence": "Stanford 2005 Commencement Speech: Dropped out of Reed College after one semester in 1972 and dropped in on a calligraphy class."
+        },
+        {
+          "year": 1976,
+          "age": 21,
+          "event": "与史蒂夫·沃兹尼亚克共同创立苹果电脑公司（Apple Computer）。",
+          "source": "Stanford News · 2005 斯坦福毕业典礼演讲全文",
+          "url": "https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says",
+          "fetchedDate": "2026-12-24",
+          "evidence": "Stanford 2005 Commencement Speech: Co-founded Apple with Steve Wozniak in 1976 at age 20–21."
+        },
+        {
+          "year": 1985,
+          "age": 30,
+          "event": "离开苹果后创办 NeXT，并收购后来成长为皮克斯动画工作室（Pixar）的计算机动画团队。",
+          "source": "Stanford News · 2005 斯坦福毕业典礼演讲全文",
+          "url": "https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says",
+          "fetchedDate": "2026-12-24",
+          "evidence": "Stanford 2005 Commencement Speech: Left Apple in 1985 at age 30, started NeXT and Pixar."
+        },
+        {
+          "year": 1997,
+          "age": 42,
+          "event": "苹果收购 NeXT，乔布斯重返苹果公司。",
+          "source": "Stanford News · 2005 斯坦福毕业典礼演讲全文",
+          "url": "https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says",
+          "fetchedDate": "2026-12-24",
+          "evidence": "Stanford 2005 Commencement Speech: Apple bought NeXT in 1997 and Jobs returned to Apple."
+        }
+      ]
+    },
+    {
+      "id": "real-goodall",
+      "name": "简·古道尔",
+      "lifespan": "1934–2025",
+      "serverIso2": "GB",
+      "era": "1934 · 英国伦敦 → 坦桑尼亚贡贝",
+      "summary": "灵长类动物学家与人类学家，26 岁走进贡贝森林开展野生黑猩猩田野研究，改写了学界对工具制造的认知。",
+      "nodes": [
+        {
+          "year": 1957,
+          "age": 23,
+          "event": "前往肯尼亚探访友人农场，结识古人类学家路易斯·利基，开启野生灵长类研究之路。",
+          "source": "Jane Goodall Institute · About Jane",
+          "url": "https://janegoodall.org/our-story/about-jane/",
+          "fetchedDate": "2026-12-24",
+          "evidence": "Jane Goodall Institute About Jane: Traveled to Kenya in 1957 and met paleoanthropologist Dr. Louis Leakey."
+        },
+        {
+          "year": 1960,
+          "age": 26,
+          "event": "7 月抵达坦噶尼喀（今坦桑尼亚）贡贝溪保护区研究野生黑猩猩，记录到黑猩猩制造并使用工具。",
+          "source": "Jane Goodall Institute · About Jane",
+          "url": "https://janegoodall.org/our-story/about-jane/",
+          "fetchedDate": "2026-12-24",
+          "evidence": "Jane Goodall Institute About Jane: Arrived at Gombe Stream Chimpanzee Reserve in July 1960 and documented chimpanzees making and using tools."
+        },
+        {
+          "year": 1965,
+          "age": 31,
+          "event": "在未获本科学位的情况下获剑桥大学动物行为学博士学位。",
+          "source": "Jane Goodall Institute · About Jane",
+          "url": "https://janegoodall.org/our-story/about-jane/",
+          "fetchedDate": "2026-12-24",
+          "evidence": "Jane Goodall Institute About Jane: Awarded Ph.D. in ethology from Cambridge University in 1965 without a prior undergraduate degree."
+        },
+        {
+          "year": 1977,
+          "age": 43,
+          "event": "创立简·古道尔研究会（Jane Goodall Institute），长期推动野生动物研究与社区保护。",
+          "source": "Encyclopædia Britannica · Jane Goodall",
+          "url": "https://www.britannica.com/biography/Jane-Goodall",
+          "fetchedDate": "2026-12-24",
+          "evidence": "Encyclopædia Britannica: Founded the Jane Goodall Institute in 1977."
+        }
+      ]
+    },
+    {
+      "id": "real-miyazaki",
+      "name": "宫崎骏",
+      "lifespan": "1941–",
+      "serverIso2": "JP",
+      "era": "1941 · 日本东京",
+      "summary": "日本动画导演与吉卜力工作室联合创始人，大学读政治经济学毕业后从东映动画基层描线员入行。",
+      "nodes": [
+        {
+          "year": 1963,
+          "age": 22,
+          "event": "从学习院大学政治经济学部毕业，同年加入东映动画担任基层中间画师。",
+          "source": "Encyclopædia Britannica · Hayao Miyazaki",
+          "url": "https://www.britannica.com/biography/Hayao-Miyazaki",
+          "fetchedDate": "2026-12-24",
+          "evidence": "Encyclopædia Britannica: Graduated from Gakushuin University in 1963 (political science and economics) and joined Toei Animation as an in-between artist."
+        },
+        {
+          "year": 1985,
+          "age": 44,
+          "event": "在《风之谷》上映次年，与高畑勋、铃木敏夫共同创立吉卜力工作室。",
+          "source": "Encyclopædia Britannica · Hayao Miyazaki",
+          "url": "https://www.britannica.com/biography/Hayao-Miyazaki",
+          "fetchedDate": "2026-12-24",
+          "evidence": "Encyclopædia Britannica: Co-founded Studio Ghibli in 1985 with Isao Takahata and Toshio Suzuki."
+        },
+        {
+          "year": 2001,
+          "age": 60,
+          "event": "执导长片《千与千寻》在日本上映，后获柏林国际电影节金熊奖与奥斯卡最佳动画长片奖。",
+          "source": "Encyclopædia Britannica · Hayao Miyazaki",
+          "url": "https://www.britannica.com/biography/Hayao-Miyazaki",
+          "fetchedDate": "2026-12-24",
+          "evidence": "Encyclopædia Britannica: Released Spirited Away in 2001, winning the Golden Bear and Academy Award for Best Animated Feature."
+        },
+        {
+          "year": 2023,
+          "age": 82,
+          "event": "执导长片《你想活出怎样的人生》（The Boy and the Heron）公映。",
+          "source": "Encyclopædia Britannica · Hayao Miyazaki",
+          "url": "https://www.britannica.com/biography/Hayao-Miyazaki",
+          "fetchedDate": "2026-12-24",
+          "evidence": "Encyclopædia Britannica: Released The Boy and the Heron (How Do You Live?) in 2023."
+        }
+      ]
+    },
+    {
+      "id": "real-tuyouyou",
+      "name": "屠呦呦",
+      "lifespan": "1930–",
+      "serverIso2": "CN",
+      "era": "1930 · 中国浙江宁波",
+      "summary": "中国药学家，从传统中医药典籍中寻得灵感发现青蒿素，2015 年获诺贝尔生理学或医学奖。",
+      "nodes": [
+        {
+          "year": 1951,
+          "age": 20,
+          "event": "从宁波中学毕业，因少年患病经历立志投身医药研究，考入北京大学医学院药学系。",
+          "source": "NobelPrize.org · Tu Youyou Biographical",
+          "url": "https://www.nobelprize.org/prizes/medicine/2015/tu/biographical/",
+          "fetchedDate": "2026-12-24",
+          "evidence": "NobelPrize.org Biographical: Graduated from Ningbo High School (1950–1951) and chose medical research at Peking University Medical School."
+        },
+        {
+          "year": 1955,
+          "age": 24,
+          "event": "大学毕业后被分配至卫生部新成立的中医研究院中药研究所工作。",
+          "source": "NobelPrize.org · Tu Youyou Biographical",
+          "url": "https://www.nobelprize.org/prizes/medicine/2015/tu/biographical/",
+          "fetchedDate": "2026-12-24",
+          "evidence": "NobelPrize.org Biographical: \"After graduation from the university in 1955, I was assigned to work in the Institute of Chinese Materia Medica of the newly established Academy of Traditional Chinese Medicine.\""
+        },
+        {
+          "year": 1971,
+          "age": 40,
+          "event": "多次筛选受挫后重新翻阅中医古籍，转向青蒿提取物实验并取得抗疟关键突破。",
+          "source": "NobelPrize.org · Tu Youyou Biographical",
+          "url": "https://www.nobelprize.org/prizes/medicine/2015/tu/biographical/",
+          "fetchedDate": "2026-12-24",
+          "evidence": "NobelPrize.org Biographical: Re-focused on traditional Chinese medical literature up to June 1971 and investigated Qinghao (artemisinin) extract against rodent malaria."
+        },
+        {
+          "year": 2015,
+          "age": 84,
+          "event": "因发现治疗疟疾的新疗法（青蒿素）获得诺贝尔生理学或医学奖。",
+          "source": "NobelPrize.org · Tu Youyou Biographical",
+          "url": "https://www.nobelprize.org/prizes/medicine/2015/tu/biographical/",
+          "fetchedDate": "2026-12-24",
+          "evidence": "NobelPrize.org Biographical: Awarded the 2015 Nobel Prize in Physiology or Medicine for discoveries concerning a novel therapy against Malaria."
+        }
+      ]
+    }
+  ]
+}

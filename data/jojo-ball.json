@@ -1,0 +1,65 @@
+{
+  "confirmed": true,
+  "category": "现在的球",
+  "source": "jojo 本人确认，2026-12-25",
+  "ball": {
+    "id": "jojo",
+    "category": "现在的球",
+    "name": "JOJO（啾啾）",
+    "lifespan": "现在的球",
+    "era": "现在的球 · 90 后 · 中国服务区",
+    "summary": "《地球Online》的头号玩家，先把这个游戏自己跑一遍。",
+    "source": "jojo 本人确认，2026-12-25",
+    "nodes": [
+      {
+        "label": "出生",
+        "year": "",
+        "age": null,
+        "event": "90 后，登录中国服务区。",
+        "source": "jojo 本人确认，2026-12-25"
+      },
+      {
+        "label": "当老师",
+        "year": "",
+        "age": null,
+        "event": "在公立小学教了四年多英语，同时用 AI 做副业。",
+        "source": "jojo 本人确认，2026-12-25"
+      },
+      {
+        "label": "离开讲台",
+        "year": "2026 年 8 月",
+        "age": null,
+        "event": "主动离职，想去 AI 一线做事。",
+        "source": "jojo 本人确认，2026-12-25"
+      },
+      {
+        "label": "办活动",
+        "year": "",
+        "age": null,
+        "event": "办过 50 多个城市联动的全国 AI 切磋大会。",
+        "source": "jojo 本人确认，2026-12-25"
+      },
+      {
+        "label": "来到大理",
+        "year": "2026 年 12 月",
+        "age": null,
+        "event": "协办 CCF 程序员大会分论坛和 HackDali。",
+        "source": "jojo 本人确认，2026-12-25"
+      },
+      {
+        "label": "契约灵宠",
+        "year": "",
+        "age": null,
+        "event": "和橘白猫肖可可签了终身契约。",
+        "source": "jojo 本人确认，2026-12-25"
+      },
+      {
+        "label": "现在",
+        "year": "",
+        "age": null,
+        "event": "在做《地球Online》，目标是自由职业加环球旅居。",
+        "source": "jojo 本人确认，2026-12-25"
+      }
+    ]
+  }
+}

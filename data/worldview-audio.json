@@ -1,0 +1,7 @@
+{
+  "available": true,
+  "src": "./assets/jojo-worldview.m4a",
+  "cuesSec": [0, 6.4, 15.0, 25.7],
+  "durationSec": 32.3,
+  "note": "jojo 本人录制的《地球 Online》世界观旁白（已轻去首尾杂音并与 11 秒开场真声拉齐响度，未变声、未拼接改词）。字幕按实录逐字对齐，按 cuesSec 自动切换四屏画面。"
+}

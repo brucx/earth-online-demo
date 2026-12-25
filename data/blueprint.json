@@ -1,0 +1,756 @@
+{
+  "title": "世界蓝图 · 还待更新",
+  "subtitle": "《地球 Online》正在生长中的构想与商业机制。以下条目均标注「还待更新」，暂不提供交互、不收集任何信息。",
+  "generatedAt": "2026-12-25",
+  "sourceNote": "整理自《地球 Online》内容总清单（公开版，已按规范排除未定隐私与价格细节）",
+  "groups": [
+    {
+      "name": "世界观",
+      "items": [
+        {
+          "id": 7,
+          "group": "世界观",
+          "name": "国服与国际服，跨服去看看",
+          "desc": "在自己的服务区玩熟以后，可以去别的服务区生活。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 10,
+          "group": "世界观",
+          "name": "玩家与 NPC（挂机）",
+          "desc": "意识到自己能选的是玩家，被默认脚本推着走的是挂机状态。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 16,
+          "group": "世界观",
+          "name": "肉身是唯一的固定资产",
+          "desc": "身体是一直带着的载体，追求健康地活得久。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 17,
+          "group": "世界观",
+          "name": "单机游戏，阶段性联机",
+          "desc": "人生是单机游戏，父母、伴侣、朋友都是一段时间的联机。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 18,
+          "group": "世界观",
+          "name": "单身是最自然的状态",
+          "desc": "一个人玩很正常，走进关系才需要理由。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 20,
+          "group": "世界观",
+          "name": "认识自己的三条路",
+          "desc": "跟人碰撞、用工具和反思、冥想顿悟。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 21,
+          "group": "世界观",
+          "name": "潜意识像冰山",
+          "desc": "大部分自我在水面下，可以配一张冰山图。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 22,
+          "group": "世界观",
+          "name": "地球迭代过很多版本，神话是旧版本",
+          "desc": "神话和魔法是真实存在过的旧世界，只是人类记忆被重置了。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 23,
+          "group": "世界观",
+          "name": "AI 赛博修仙",
+          "desc": "这一版地球没有肉身修仙，AI 和代码就是魔法。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 25,
+          "group": "世界观",
+          "name": "二维码是符文，链接是传送卷轴",
+          "desc": "把日常科技翻译成魔法：智能家居是附魔器物，语音助手是低阶契约精灵，大模型是门派。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 28,
+          "group": "世界观",
+          "name": "灵魂连接：建灯塔",
+          "desc": "找同类不是去相亲，是发出信号等懂的人来。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 29,
+          "group": "世界观",
+          "name": "智人只是众多可能中的一种",
+          "desc": "看起来理所当然的主流，只是很多可能中的一个。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 30,
+          "group": "世界观",
+          "name": "四大主赛道",
+          "desc": "普通人加 buff 的四件事：AI、英语、自媒体、金融与商业化。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 32,
+          "group": "世界观",
+          "name": "六大哲学母题",
+          "desc": "自由意志、决定论、出生抽签、个人与集体、无限游戏、孤独与连接。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 33,
+          "group": "世界观",
+          "name": "有限与无限的游戏",
+          "desc": "不是为了赢一次，是为了一直玩下去、一直探索。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 34,
+          "group": "世界观",
+          "name": "这群人好孤独，疯狂体验世界",
+          "desc": "整个项目的情感起点。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 35,
+          "group": "世界观",
+          "name": "一生不足以体验这个世界",
+          "desc": "jojo 保留的中英文金句。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 36,
+          "group": "世界观",
+          "name": "没有读档重开，只有一次登录机会",
+          "desc": "地球这个游戏不能暂停、不能重来。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 39,
+          "group": "世界观",
+          "name": "生存和金币",
+          "desc": "通用任务榜：第一是健康地活着，第二是金币。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 40,
+          "group": "世界观",
+          "name": "终身学习者的创造性表达",
+          "desc": "jojo 心里最好的职业。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 41,
+          "group": "世界观",
+          "name": "不断找到热爱、天赋和潜能",
+          "desc": "jojo 对“人生是什么”的回答。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 42,
+          "group": "世界观",
+          "name": "第一个玩家是怎么醒来的",
+          "desc": "一个故事开头的问题。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 44,
+          "group": "世界观",
+          "name": "光脉巨树与时代岛屿",
+          "desc": "一棵由光构成的大树，树冠上托着不同时代的岛。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 45,
+          "group": "世界观",
+          "name": "出生可能性回廊",
+          "desc": "展示不同出生环境的巨大白色空间。",
+          "pending": false,
+          "status": "还待更新"
+        }
+      ]
+    },
+    {
+      "name": "玩法",
+      "items": [
+        {
+          "id": 70,
+          "group": "玩法",
+          "name": "过关徽章",
+          "desc": "走完一关拿到一枚小徽章。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 71,
+          "group": "玩法",
+          "name": "专属称号",
+          "desc": "结尾按走法给一个称号。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 72,
+          "group": "玩法",
+          "name": "主线顺从度",
+          "desc": "统计有多少次照着默认路线走。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 75,
+          "group": "玩法",
+          "name": "轨迹对比图",
+          "desc": "默认路线画成虚线，自己的路画成暖光线。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 83,
+          "group": "玩法",
+          "name": "普通人的球",
+          "desc": "不只名人，普通人的一生也做成球。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 84,
+          "group": "玩法",
+          "name": "未来的球",
+          "desc": "由 AI 推演未来的人可能怎么过。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 85,
+          "group": "玩法",
+          "name": "把我也放进一颗球",
+          "desc": "玩家填自己的经历，生成一颗新球放进球池。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 88,
+          "group": "玩法",
+          "name": "真 AI 对话",
+          "desc": "JOJO 能根据你说的话真的回应你。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 90,
+          "group": "玩法",
+          "name": "关掉一句“应该”",
+          "desc": "把别人说的那句“应该”暂时调小，看看剩下什么。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 91,
+          "group": "玩法",
+          "name": "只改一个变量",
+          "desc": "同样的起点，只改当时的一件事，看会怎样。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 92,
+          "group": "玩法",
+          "name": "也许会：变化、代价、不知道的事",
+          "desc": "推演时同时写清楚也许会得到什么、要付出什么、还有什么不知道。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 93,
+          "group": "玩法",
+          "name": "回到今天，做一件小事",
+          "desc": "推演完回到现实，选继续、小试或暂不决定。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 97,
+          "group": "玩法",
+          "name": "不同年龄走不同的路口",
+          "desc": "18 岁和 50 岁看到的故事不一样。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 102,
+          "group": "玩法",
+          "name": "先做一个自己的角色",
+          "desc": "开局填一点信息，生成自己的角色。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 103,
+          "group": "玩法",
+          "name": "玩家和 JOJO、肖可可同屏",
+          "desc": "舞台上能同时看见自己和陪伴的他们。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 105,
+          "group": "玩法",
+          "name": "玩家登录仪式",
+          "desc": "进来先登录：玩家 ID、当前地图、当前等级、想升级的能力。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 106,
+          "group": "玩法",
+          "name": "双机协作副本",
+          "desc": "必须两个人一起推理才能过关。",
+          "pending": false,
+          "status": "还待更新"
+        }
+      ]
+    },
+    {
+      "name": "角色",
+      "items": [
+        {
+          "id": 113,
+          "group": "角色",
+          "name": "会发光的小灵魂",
+          "desc": "圆圆的、浅薄荷蓝、柔和亲和的非人形光球灵魂形象。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 114,
+          "group": "角色",
+          "name": "东方古典智者般的引导者",
+          "desc": "没有性别、站在时间之外的引导者。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 116,
+          "group": "角色",
+          "name": "小满",
+          "desc": "第二章示例里的人，留在家里照相馆。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 117,
+          "group": "角色",
+          "name": "四种灵体",
+          "desc": "玩家可以选的四种气质。",
+          "pending": false,
+          "status": "还待更新"
+        }
+      ]
+    },
+    {
+      "name": "视觉与声音",
+      "items": [
+        {
+          "id": 139,
+          "group": "视觉与声音",
+          "name": "用 jojo 的声音说每一句话",
+          "desc": "声音克隆，让 JOJO 每句回应都能念出来。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 140,
+          "group": "视觉与声音",
+          "name": "玩家直接开口说话",
+          "desc": "对着手机说话，JOJO 用声音回答。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 146,
+          "group": "视觉与声音",
+          "name": "啾啾的情绪变化",
+          "desc": "引导者会因为剧情变色、变表情。",
+          "pending": false,
+          "status": "还待更新"
+        }
+      ]
+    },
+    {
+      "name": "商业与增长",
+      "items": [
+        {
+          "id": 147,
+          "group": "商业与增长",
+          "name": "命运引擎",
+          "desc": "付费解锁查看「如果当年选了另一条路，后面会怎样」。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 148,
+          "group": "商业与增长",
+          "name": "年代童年彩蛋（付费解锁）",
+          "desc": "遇到困境时，跳出那一代人的童年记忆来陪你。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 149,
+          "group": "商业与增长",
+          "name": "全世界一起共建",
+          "desc": "每个国家的人来写自己国家的服务区。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 150,
+          "group": "商业与增长",
+          "name": "署名、哈希存证、世界建筑师勋章",
+          "desc": "谁写的球就永久署谁的名。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 151,
+          "group": "商业与增长",
+          "name": "积分换命运引擎、跨服和彩蛋",
+          "desc": "贡献换积分，积分换推演次数和新服务区。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 152,
+          "group": "商业与增长",
+          "name": "高积分的人一起审稿",
+          "desc": "贡献多的人帮忙审核新内容是否不评判。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 153,
+          "group": "商业与增长",
+          "name": "跨服分润（方案待定）",
+          "desc": "海外共建团队分享当地收入。",
+          "pending": true,
+          "status": "还待更新"
+        },
+        {
+          "id": 154,
+          "group": "商业与增长",
+          "name": "创世球、哈希链、减半与三人盲审",
+          "desc": "第一颗叫创世球，早期贡献奖励更多，三人里两人同意就通过；不发币。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 155,
+          "group": "商业与增长",
+          "name": "联机镜子日历：4 季、7 天、12 月、24 节气",
+          "desc": "邀请朋友一人点亮一格，写一句他们眼中的你。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 156,
+          "group": "商业与增长",
+          "name": "我眼中的自己和朋友眼中的我",
+          "desc": "两层雷达图叠在一起看。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 157,
+          "group": "商业与增长",
+          "name": "中文版先行，再做英文版和国际服",
+          "desc": "先把中国服务区做好，再开放全球。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 158,
+          "group": "商业与增长",
+          "name": "English Skill Pack（ESP）",
+          "desc": "帮国服成熟玩家装上英语技能包，去打国际服。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 159,
+          "group": "商业与增长",
+          "name": "技能包：缺什么就下载什么",
+          "desc": "AI、自媒体、商业等都做成技能包。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 160,
+          "group": "商业与增长",
+          "name": "口播短视频",
+          "desc": "拿着手机直接讲，先把世界观讲出去。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 161,
+          "group": "商业与增长",
+          "name": "earthonliners.com 主站",
+          "desc": "世界观、个人页、游戏入口放在一个网站。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 163,
+          "group": "商业与增长",
+          "name": "实体桌游 / 线下副本包",
+          "desc": "做成能卖给引导师带活动的实体产品。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 166,
+          "group": "商业与增长",
+          "name": "关键岁数停一下，问一个问题",
+          "desc": "走到关键年龄时停顿一下，问玩家一个问题。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 167,
+          "group": "商业与增长",
+          "name": "中国是最被误解的服务器",
+          "desc": "用英语向世界介绍中国服务区。",
+          "pending": false,
+          "status": "还待更新"
+        }
+      ]
+    },
+    {
+      "name": "长期脑洞",
+      "items": [
+        {
+          "id": 168,
+          "group": "长期脑洞",
+          "name": "VR 沉浸世界",
+          "desc": "戴上头显，和啾啾、肖可可面对面一起玩。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 169,
+          "group": "长期脑洞",
+          "name": "一辈子的路线图（L1 到 L3）",
+          "desc": "从网页小游戏，到 3D 共建，再到 VR，一层一层来。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 170,
+          "group": "长期脑洞",
+          "name": "全球玩家的 3D 球池",
+          "desc": "每颗球都是一个真实用户，可以旋转、抓取。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 171,
+          "group": "长期脑洞",
+          "name": "科幻小说",
+          "desc": "用人物的经历写出这个世界。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 172,
+          "group": "长期脑洞",
+          "name": "像奇幻史诗那样完整的世界",
+          "desc": "写成书，再一步步长成影像与交互世界。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 173,
+          "group": "长期脑洞",
+          "name": "AIGC 短片",
+          "desc": "用 AI 做《出生抽签》短片。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 174,
+          "group": "长期脑洞",
+          "name": "用这套语言把整个社会讲一遍",
+          "desc": "语言、投资、健康、亲密关系，都用《地球 Online》来解释。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 175,
+          "group": "长期脑洞",
+          "name": "创世宣言",
+          "desc": "一篇讲清楚“这是什么、欢迎谁来”的宣言。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 176,
+          "group": "长期脑洞",
+          "name": "玩家等级（方案待定）",
+          "desc": "从新手到世界构建者的成长称号。",
+          "pending": true,
+          "status": "还待更新"
+        },
+        {
+          "id": 177,
+          "group": "长期脑洞",
+          "name": "四类现实副本",
+          "desc": "读书、城市探索、习惯挑战、表达练习。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 178,
+          "group": "长期脑洞",
+          "name": "24 小时新手任务",
+          "desc": "进来 24 小时内完成一个小任务。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 179,
+          "group": "长期脑洞",
+          "name": "武侠是魂，科技是骨架",
+          "desc": "有门派、有情义、有规矩的社群。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 180,
+          "group": "长期脑洞",
+          "name": "互动关键词彩蛋",
+          "desc": "输入「登录」「地图」「觉醒」触发不同隐藏内容。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 181,
+          "group": "长期脑洞",
+          "name": "EarthOnline OS",
+          "desc": "把整个人生管理系统做成产品。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 182,
+          "group": "长期脑洞",
+          "name": "地球图书馆",
+          "desc": "《地球 Online》主题书单与公共知识库。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 183,
+          "group": "长期脑洞",
+          "name": "营养食谱",
+          "desc": "一本 Earth Online 的食谱。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 184,
+          "group": "长期脑洞",
+          "name": "桌面小鹿宠物",
+          "desc": "电脑桌面上的“未知 AI 小鹿”。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 185,
+          "group": "长期脑洞",
+          "name": "记录整个人生，喂给 AI",
+          "desc": "把日常对话和日记都记下来，让 AI 真正懂自己。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 186,
+          "group": "长期脑洞",
+          "name": "穿搭、跳舞、冲浪：保持生命力",
+          "desc": "把审美和身体的体验也放进这个世界。",
+          "pending": false,
+          "status": "还待更新"
+        },
+        {
+          "id": 187,
+          "group": "长期脑洞",
+          "name": "用 AI Agent 帮忙交付",
+          "desc": "把技能包的教学流程交给 AI 助手。",
+          "pending": false,
+          "status": "还待更新"
+        }
+      ]
+    }
+  ],
+  "cocoShowcase": {
+    "title": "灵宠肖可可",
+    "intro": "陪伴在玩家身边的橘白猫灵宠，安静照见，不催促也不评价。",
+    "availableNow": [
+      {
+        "name": "蹭一蹭",
+        "desc": "你停住不动时，它过来蹭蹭你，不催你。"
+      },
+      {
+        "name": "喊一声就来",
+        "desc": "随时点「喊肖可可」。"
+      },
+      {
+        "name": "叼来两颗参考球",
+        "desc": "从真实人物球里叼来两颗相近年纪、走法不同的节点并排给你看，不说哪颗更好。"
+      }
+    ],
+    "comingSoon": [
+      {
+        "name": "遇到 bug 时唤醒它",
+        "desc": "卡住、难受、不知道怎么选的时候叫醒它，它安静陪你待一会儿。",
+        "status": "还待更新"
+      },
+      {
+        "name": "记得你",
+        "desc": "下次再来，它记得你上次走到哪一站。",
+        "status": "还待更新"
+      }
+    ]
+  }
+}
