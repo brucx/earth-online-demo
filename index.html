@@ -247,6 +247,21 @@
                   transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
                   visibility 0s linear 0s;
     }
+    /* Defensive guarantee: inactive acts & closing veils never intercept clicks; every control in an active act is always clickable */
+    .act:not(.is-active),
+    .act:not(.is-active) *,
+    .quiet-veil:not(.is-open),
+    .quiet-veil:not(.is-open) * {
+      pointer-events: none !important;
+    }
+    .act.is-active button,
+    .act.is-active a,
+    .act.is-active input,
+    .act.is-active select,
+    .act.is-active textarea,
+    .act.is-active label {
+      pointer-events: auto;
+    }
 
     /* ===== SHARED CINEMA BUTTONS ===== */
     .cinema-btn-primary {
@@ -833,8 +848,19 @@
     /* ===== ACT 4 · REAL-DATA LIFE ROUTE ===== */
     #act-4 {
       justify-content: space-between;
-      padding-top: clamp(66px, 9.5vh, 92px);
-      padding-bottom: clamp(20px, 3.8vh, 40px);
+      padding-top: clamp(58px, 8.2vh, 88px);
+      padding-bottom: clamp(16px, 3vh, 36px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    #act-4.is-active { pointer-events: auto; }
+    @media (max-height: 760px) {
+      #act-4 { padding-top: 52px; padding-bottom: 14px; }
+      #act-4 .sky-hud { margin-top: 14px; }
+      #act-4 .scene-core { padding-top: 8px; padding-bottom: 8px; }
+      #act-4 .scene-prompt { font-size: clamp(18px, 2.2vw, 24px); margin-bottom: 14px; line-height: 1.45; }
+      #act-4 .choice-line { padding: 9px 10px; font-size: 13.5px; }
+      #act-4 .act4-footer { min-height: auto; gap: 6px; }
     }
 
     .sky-hud {
@@ -1982,6 +2008,7 @@
       display: none;
       position: relative;
       z-index: 3;
+      pointer-events: auto;
       flex-direction: column;
       align-items: center;
       text-align: center;
@@ -2133,6 +2160,7 @@
     .ch1-origin-card {
       position: relative;
       z-index: 2;
+      pointer-events: auto;
       max-width: 580px;
       width: 100%;
       text-align: center;
@@ -2506,6 +2534,7 @@
     .wv-shell {
       position: relative;
       z-index: 2;
+      pointer-events: auto;
       max-width: 780px;
       width: 100%;
       display: flex;
