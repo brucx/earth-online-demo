@@ -107,7 +107,7 @@
     }
     body.is-timeline-visual .cinema-vignette {
       background:
-        linear-gradient(180deg, rgba(6, 10, 18, 0.62) 0%, rgba(6, 10, 18, 0.24) 36%, rgba(6, 10, 18, 0.76) 100%);
+        linear-gradient(180deg, rgba(5, 9, 16, 0.56) 0%, rgba(5, 9, 16, 0.18) 26%, rgba(5, 9, 16, 0.64) 68%, rgba(5, 9, 16, 0.88) 100%);
     }
     body.is-ch1-mode #horizon,
     body.is-ch1-mode #city-glow,
@@ -214,6 +214,13 @@
     .sky-btn[aria-pressed="false"] { opacity: 0.48; }
 
     /* ===== ACT LAYERS ===== */
+    /* Hide topbar action links during Worldview Prologue so top-right "跳过" has clean space */
+    #app[data-act="wv"] .top-actions {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
     .act {
       position: fixed;
       inset: 0;
@@ -826,18 +833,18 @@
     /* ===== ACT 4 · REAL-DATA LIFE ROUTE ===== */
     #act-4 {
       justify-content: space-between;
-      padding-top: clamp(64px, 9.2vh, 90px);
-      padding-bottom: clamp(24px, 4.5vh, 46px);
+      padding-top: clamp(66px, 9.5vh, 92px);
+      padding-bottom: clamp(20px, 3.8vh, 40px);
     }
 
     .sky-hud {
       pointer-events: none;
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: center;
       justify-content: center;
       gap: 6px 14px;
-      margin-top: 2px;
+      margin-top: 22px;
       max-width: 680px;
     }
 
@@ -1919,11 +1926,10 @@
 
     /* ===== MOBILE 390px POLISH ===== */
     @media (max-width: 640px) {
-      .brand-logo { height: 16px; }
-      .top-actions { gap: 9px; }
-      .sky-btn { font-size: 11px; letter-spacing: 0.04em; }
-      .track-switcher { gap: 2px; padding-left: 4px; }
-      .track-dot { font-size: 10px; padding: 3px 4px; }
+      .brand-logo { height: 15px; }
+      .top-actions { gap: 8px; }
+      .sky-btn { font-size: 11px; letter-spacing: 0.03em; }
+      .track-switcher, #fullscreen-btn { display: none; }
       .title-cosmic { font-size: 21px; letter-spacing: 0.24em; padding-left: 0.24em; }
       .opening-whisper { font-size: 12.5px; letter-spacing: 0.18em; }
       .opening-real-stat { font-size: 10.8px; letter-spacing: 0.06em; }
@@ -1934,9 +1940,16 @@
       .orbital-portal.size-coco { width: 48px; height: 48px; }
       .timeline-beams { grid-template-columns: 1fr; gap: 12px; }
       .timeline-beam { padding: 16px 14px; gap: 6px; }
-      .sky-hud { gap: 5px 9px; max-width: 344px; }
-      .sky-stat { font-size: 11.5px; letter-spacing: 0.05em; }
+      .sky-hud { gap: 7px; max-width: calc(100vw - 24px); margin-top: 20px; flex-wrap: nowrap; }
+      .sky-stat { font-size: 10.6px; letter-spacing: 0.02em; gap: 3px; white-space: nowrap; }
       .sky-sep { display: none; }
+      .co-stage-trio { font-size: 10.5px; gap: 6px; padding: 4px 10px 4px 5px; }
+      #act-4 { padding-bottom: 56px; }
+      .act4-footer { min-height: auto; gap: 8px; }
+      .badge-toast { bottom: 10px; right: auto; left: 50%; transform: translateX(-50%) translateY(10px); font-size: 11px; padding: 5px 12px; max-width: calc(100vw - 24px); white-space: nowrap; }
+      .badge-toast.is-show { transform: translateX(-50%) translateY(0); }
+      .mirror-ask-row { gap: 10px; }
+      .mirror-ask-text { font-size: 12.5px; }
       .scene-meta { font-size: 11.5px; letter-spacing: 0.06em; }
       .scene-prompt { font-size: 18px; margin-bottom: 18px; }
       .choice-line { padding: 11px 8px; font-size: 13.6px; }
@@ -1974,9 +1987,8 @@
       text-align: center;
       gap: 16px;
       max-width: 580px;
-      padding: 24px 22px;
-      background: radial-gradient(ellipse 92% 92% at 50% 50%, rgba(6, 10, 18, 0.62) 0%, rgba(6, 10, 18, 0.22) 72%, rgba(6, 10, 18, 0) 100%);
-      border-radius: 18px;
+      padding: 20px 16px;
+      background: none;
     }
     .morning-focus-panel.is-visible { display: flex; }
     .morning-focus-title {
@@ -1986,14 +1998,14 @@
       font-weight: 400;
       color: var(--ink-bright);
       letter-spacing: 0.08em;
-      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.65);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.88), 0 6px 28px rgba(0, 0, 0, 0.76);
     }
     .morning-focus-line {
       margin: 0;
       font-size: clamp(14.5px, 1.8vw, 17px);
       line-height: 1.85;
-      color: rgba(250, 245, 236, 0.92);
-      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7);
+      color: rgba(252, 248, 240, 0.96);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.92), 0 4px 20px rgba(0, 0, 0, 0.8);
     }
 
     /* Declutter Act 4: compact translucent stat strip + clear Chapter-1-style golden timeline bar */
@@ -2031,9 +2043,28 @@
       color: #fff6e3;
       font-weight: 500;
     }
+    /* Zero dark box behind timeline text: pure soft text-shadow over edge-to-edge painting + bottom gradient */
     #act-4 .scene-core {
-      background: radial-gradient(ellipse 92% 88% at 50% 50%, rgba(6, 10, 18, 0.62) 0%, rgba(6, 10, 18, 0.34) 64%, rgba(6, 10, 18, 0) 100%);
-      padding: clamp(18px, 3vh, 28px) clamp(16px, 3vw, 28px);
+      background: none;
+      backdrop-filter: none;
+      border-radius: 0;
+      padding: clamp(14px, 2.4vh, 22px) clamp(12px, 2vw, 20px);
+    }
+    #act-4 .scene-meta,
+    #act-4 .scene-anchor,
+    #act-4 .scene-timeline-echo,
+    #act-4 .scene-prompt,
+    #act-4 .choice-line,
+    #act-4 .choice-stat-hint,
+    #act-4 .jojo-reply-text,
+    #act-4 .jojo-stat-echo {
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.94), 0 3px 18px rgba(0, 0, 0, 0.84), 0 0 32px rgba(0, 0, 0, 0.65);
+    }
+    #act-4 .choice-line {
+      background: linear-gradient(90deg, rgba(6, 10, 18, 0) 0%, rgba(6, 10, 18, 0.34) 22%, rgba(6, 10, 18, 0.34) 78%, rgba(6, 10, 18, 0) 100%);
+    }
+    #act-4 .choice-line:hover {
+      background: linear-gradient(90deg, rgba(241, 200, 139, 0) 0%, rgba(241, 200, 139, 0.14) 22%, rgba(241, 200, 139, 0.14) 78%, rgba(241, 200, 139, 0) 100%);
     }
     #act-4 .scene-anchor:empty,
     #act-4 .scene-timeline-echo:empty { display: none; }
@@ -2605,10 +2636,308 @@
     .traj-swatch-ref { width: 18px; height: 1.5px; background: var(--blue-mist); display: inline-block; opacity: 0.85; }
     #trajectory-svg {
       width: 100%;
-      min-width: 340px;
-      height: 126px;
+      min-width: 360px;
+      height: 132px;
       display: block;
       overflow: visible;
+    }
+    /* Unified single-row metadata strip directly beneath trajectory SVG nodes */
+    .traj-node-strip {
+      display: grid;
+      grid-template-columns: repeat(var(--node-count, 5), minmax(88px, 1fr));
+      gap: 6px;
+      min-width: 360px;
+      margin-top: 2px;
+      padding: 0 12px;
+    }
+    .traj-node-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 3px;
+    }
+    .traj-node-flip {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: var(--ink);
+      padding: 2px 4px;
+    }
+    .traj-node-flip:hover .star-echo { color: var(--gold); }
+    .traj-node-badge {
+      font-size: 9.5px;
+      color: rgba(156, 199, 238, 0.85);
+      letter-spacing: 0.04em;
+    }
+    .compare-toggle-btn {
+      font-size: 12px;
+      color: var(--blue-mist);
+      letter-spacing: 0.08em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(156, 199, 238, 0.28);
+      background: rgba(156, 199, 238, 0.06);
+      display: none;
+    }
+    .compare-toggle-btn.is-visible { display: inline-flex; align-items: center; gap: 6px; }
+    .china-summary-strip {
+      display: none;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 6px 10px;
+      font-size: 12px;
+      color: rgba(245, 240, 230, 0.78);
+      padding-bottom: 8px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid rgba(245, 240, 230, 0.08);
+      width: 100%;
+    }
+    .china-summary-strip.is-visible { display: flex; }
+    .china-summary-strip strong { color: var(--gold); font-weight: 500; }
+    .badge-chip-mini {
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(241, 200, 139, 0.34);
+      font-size: 11px;
+      color: var(--gold);
+    }
+    .badge-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      top: auto;
+      left: auto;
+      transform: translateY(10px);
+      z-index: 65;
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(241, 200, 139, 0.55);
+      background: rgba(8, 13, 24, 0.88);
+      backdrop-filter: blur(10px);
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.32s ease, transform 0.32s ease;
+    }
+    .badge-toast.is-show { opacity: 1; transform: translateY(0); }
+    @media (max-width: 640px) {
+      #act-4 { padding-bottom: 54px; }
+      .act4-footer { min-height: auto; gap: 6px; }
+      .step-constellation { display: none; }
+      .badge-toast {
+        bottom: 10px;
+        right: auto;
+        left: 50%;
+        transform: translateX(-50%) translateY(10px);
+        font-size: 11px;
+        padding: 5px 12px;
+        max-width: calc(100vw - 24px);
+        white-space: nowrap;
+      }
+      .badge-toast.is-show { transform: translateX(-50%) translateY(0); }
+    }
+
+    /* 195 Server List Mini Flag & Spherical Flag Ping-Pong Ball Badge */
+    .server-flag {
+      width: 22px;
+      height: 16px;
+      object-fit: cover;
+      border-radius: 2px;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16);
+      flex-shrink: 0;
+    }
+    .server-name-wrap { display: flex; align-items: center; gap: 8px; }
+    .flag-pingpong-orb {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 0 18px rgba(241, 200, 139, 0.34), inset -6px -7px 12px rgba(10, 16, 28, 0.58), inset 5px 5px 10px rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(255, 252, 244, 0.32);
+      background: #e6eef7;
+    }
+    .flag-pingpong-orb img {
+      width: 120%;
+      height: 120%;
+      margin: -10%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(0.92) contrast(0.96);
+    }
+    .flag-pingpong-orb::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.08) 38%, rgba(12, 18, 32, 0.52) 100%);
+      pointer-events: none;
+    }
+    .flag-pingpong-orb::after {
+      content: "";
+      position: absolute;
+      inset: 28% -14%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 50%;
+      transform: rotate(-18deg);
+      pointer-events: none;
+    }
+    .co-stage-trio {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 11px 4px 5px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 240, 230, 0.14);
+      background: rgba(6, 10, 18, 0.36);
+      backdrop-filter: blur(6px);
+      font-size: 11.2px;
+      color: rgba(245, 240, 230, 0.8);
+      white-space: nowrap;
+    }
+    .co-stage-trio .flag-pingpong-orb { width: 22px; height: 22px; }
+    .co-stage-spirit { width: 22px; height: 22px; flex-shrink: 0; }
+    .co-stage-spirit svg { width: 100%; height: 100%; display: block; }
+    .co-stage-jojo { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(241, 200, 139, 0.5); }
+
+    /* JOJO mood aura shifts (calm / nudge / warning / aha) */
+    .orbital-portal.mood-warning .orbital-ring { border-color: rgba(245, 166, 118, 0.78); box-shadow: 0 0 26px rgba(245, 146, 98, 0.38); }
+    .orbital-portal.mood-aha .orbital-ring { border-color: rgba(255, 224, 152, 0.88); box-shadow: 0 0 34px rgba(241, 200, 139, 0.45); }
+    .orbital-portal.mood-nudge .orbital-ring { border-color: rgba(156, 199, 238, 0.72); }
+
+    /* Act 3 Optional Spirit Picker (4 v4 Spirits) */
+    .spirit-picker-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 2px; }
+    .spirit-picker-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .spirit-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px 4px 5px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 240, 230, 0.16);
+      background: rgba(255, 255, 255, 0.02);
+      color: rgba(245, 240, 230, 0.72);
+      font-size: 11.5px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .spirit-chip.is-selected {
+      border-color: rgba(241, 200, 139, 0.68);
+      background: rgba(241, 200, 139, 0.12);
+      color: var(--ink-bright);
+    }
+    .spirit-chip .sp-icon { width: 24px; height: 24px; display: inline-block; }
+    .spirit-chip .sp-icon svg { width: 100%; height: 100%; display: block; }
+    .nick-inline-input {
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid rgba(245, 240, 230, 0.24);
+      color: var(--ink-bright);
+      font-size: 12.5px;
+      text-align: center;
+      width: 140px;
+      padding: 3px 6px;
+      outline: none;
+    }
+    .nick-inline-input:focus { border-bottom-color: var(--gold); }
+
+    /* Collapsible 4 Cognitive Balances (v4) */
+    .mbti-balances-box {
+      display: none;
+      width: min(460px, 90vw);
+      flex-direction: column;
+      gap: 9px;
+      padding: 12px 14px;
+      border-top: 1px solid rgba(245, 240, 230, 0.1);
+      border-bottom: 1px solid rgba(245, 240, 230, 0.1);
+    }
+    .mbti-balances-box.is-open { display: flex; }
+    .balance-row { display: grid; grid-template-columns: 78px 1fr 78px; align-items: center; gap: 10px; font-size: 11.5px; color: rgba(245, 240, 230, 0.72); }
+    .balance-row span:last-child { text-align: right; }
+    .balance-track { height: 4px; border-radius: 999px; background: rgba(245, 240, 230, 0.14); position: relative; overflow: hidden; }
+    .balance-dot { position: absolute; top: 50%; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); transform: translate(-50%, -50%); box-shadow: 0 0 10px rgba(241, 200, 139, 0.7); }
+
+    /* Chapter 2 & Tabbed Ball Archive & Seasons Preview Styles */
+    .ch2-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .ch2-tab {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 240, 230, 0.16);
+      font-size: 11.5px;
+      color: rgba(245, 240, 230, 0.65);
+    }
+    .ch2-tab.is-active { border-color: var(--gold); color: var(--gold); background: rgba(241, 200, 139, 0.1); }
+    .ch2-panel { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+    .ch2-ball-stage { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .ch2-mode-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .ch2-tag { margin: 0; font-size: 12px; color: var(--blue-mist); letter-spacing: 0.08em; }
+    .ch2-text { margin: 0; font-size: 14.5px; line-height: 1.75; color: var(--ink); max-width: 540px; }
+    .ch2-quote { padding: 12px 16px; border-left: 2px solid var(--gold); text-align: left; font-size: 13.5px; color: var(--ink-bright); background: rgba(241, 200, 139, 0.06); max-width: 520px; width: 100%; }
+    .ch2-should-card {
+      padding: 22px 20px;
+      border-radius: 12px;
+      border: 1px solid rgba(241, 200, 139, 0.34);
+      background: rgba(241, 200, 139, 0.06);
+      max-width: 520px;
+      width: 100%;
+      transition: opacity 0.45s ease, filter 0.45s ease, border-color 0.45s ease;
+    }
+    .ch2-should-card span { display: block; font-family: var(--serif); font-size: 22px; color: var(--ink-bright); margin-bottom: 8px; }
+    .ch2-should-card small { font-size: 12.5px; color: rgba(245, 240, 230, 0.68); }
+    .ch2-should-card.is-muted { border-color: rgba(245, 240, 230, 0.1); background: rgba(255, 255, 255, 0.015); }
+    .ch2-should-card.is-muted span { opacity: 0.24; text-decoration: line-through; }
+    .ch2-form { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 520px; text-align: left; }
+    .ch2-form label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: rgba(245, 240, 230, 0.76); }
+    .ch2-form input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(245, 240, 230, 0.2);
+      background: rgba(8, 13, 24, 0.72);
+      color: var(--ink-bright);
+      font-size: 13.5px;
+    }
+    .ch2-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; text-align: left; }
+    .ch2-trio-item { padding: 12px; border-radius: 8px; border: 1px solid rgba(245, 240, 230, 0.14); background: rgba(255, 255, 255, 0.02); }
+    .ch2-trio-item strong { display: block; font-size: 12px; color: var(--gold); margin-bottom: 6px; }
+    .ch2-trio-item p { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--ink); }
+    .ch2-h4 { margin: 0; font-family: var(--serif); font-size: 20px; font-weight: 400; color: var(--ink-bright); }
+    .ch2-today-list { display: grid; gap: 8px; width: 100%; max-width: 520px; text-align: left; }
+    .ch2-today-btn {
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(245, 240, 230, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      color: var(--ink-bright);
+    }
+    .ch2-today-btn.is-picked, .ghost-btn.is-picked { border-color: var(--gold); background: rgba(241, 200, 139, 0.12); color: var(--ink-bright); }
+    .ch2-today-btn small { font-size: 12px; color: rgba(245, 240, 230, 0.64); }
+    .ch2-done-echo { margin: 0; font-size: 13px; color: var(--gold); }
+    .arch-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .arch-detail, .arch-card { width: 100%; text-align: left; padding: 14px; border-radius: 10px; border: 1px solid rgba(245, 240, 230, 0.14); background: rgba(255, 255, 255, 0.02); display: flex; flex-direction: column; gap: 6px; }
+    .arch-card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 15px; color: var(--ink-bright); }
+    .arch-card-era { font-size: 12px; color: var(--gold); }
+    .arch-card-sum { font-size: 13px; line-height: 1.65; color: var(--ink); }
+    .arch-card-node { font-size: 12.5px; color: var(--blue-mist); padding-top: 4px; border-top: 1px solid rgba(245, 240, 230, 0.08); }
+    .arch-nodes { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+    .arch-node-row { display: flex; flex-direction: column; gap: 2px; padding-top: 8px; border-top: 1px solid rgba(245, 240, 230, 0.08); font-size: 13px; }
+    .arch-node-age { font-size: 11.5px; color: var(--blue-mist); }
+    .arch-node-row small { font-size: 11px; color: rgba(245, 240, 230, 0.48); }
+    .arch-list { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+    .seasons-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; text-align: left; }
+    .season-card { padding: 12px; border-radius: 8px; border: 1px solid rgba(241, 200, 139, 0.22); background: rgba(241, 200, 139, 0.04); }
+    .season-card strong { display: block; font-size: 13px; color: var(--gold); margin-bottom: 4px; }
+    .season-card p { margin: 0; font-size: 12px; color: rgba(245, 240, 230, 0.72); line-height: 1.55; }
+    @media (max-width: 640px) {
+      .ch2-trio, .seasons-grid { grid-template-columns: 1fr; }
+      #ball-archive-btn { display: none; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2646,6 +2975,7 @@
           </span>
         </div>
         <button type="button" class="sky-btn" id="rewatch-worldview-btn">重看世界观</button>
+        <button type="button" class="sky-btn" id="ball-archive-btn">球池</button>
         <button type="button" class="sky-btn" id="servers-btn">195 服务区</button>
         <button type="button" class="sky-btn" id="sources-btn">数据来源</button>
         <button type="button" class="sky-btn" id="roadmap-btn">接下来</button>
@@ -2687,6 +3017,8 @@
         </div>
         <div class="opening-sub-links">
           <button type="button" class="whisper-link" id="opening-story-btn">走进一段故事人生（第一版九段虚构人生）</button>
+          <button type="button" class="whisper-link" id="opening-ch2-btn">第二章 · 关掉一句「应该」</button>
+          <button type="button" class="whisper-link" id="opening-archive-btn">球池与自建球</button>
           <button type="button" class="whisper-link" id="opening-resume-story-btn" hidden>继续上次人生 →</button>
         </div>
         <span class="opening-story-memory" id="opening-story-memory" hidden></span>
@@ -2764,6 +3096,10 @@
             </label>
           </div>
           <span class="year-age-echo" id="year-age-echo">2026 年 · 29 岁（Lv.29）· 中国服务区</span>
+          <div class="spirit-picker-wrap">
+            <div class="spirit-picker-row" id="spirit-picker-row" role="radiogroup" aria-label="选一颗代表你的灵体（可选）"></div>
+            <input type="text" class="nick-inline-input" id="player-nick-input" maxlength="16" placeholder="代号（可选，默认旅人）" aria-label="玩家代号">
+          </div>
           <button type="button" class="cinema-btn-primary" id="confirm-year-btn">看见这颗球 →</button>
         </div>
 
@@ -2835,6 +3171,8 @@
       </div>
     </section>
 
+    <div class="badge-toast" id="badge-toast" role="status" aria-live="polite"></div>
+
     <!-- SCREEN 4 · ACT 4: REAL-DATA LIFE ROUTE (CHINA DETAILED OR 194-COUNTRY REAL DATA) -->
     <section class="act" id="act-4" aria-label="真实数据人生时间线">
       <div class="sky-hud" id="sky-hud" aria-label="五维游戏属性（游戏规则）">
@@ -2883,6 +3221,13 @@
 
       <div class="act4-footer">
         <div class="coco-bar">
+          <div class="co-stage-trio" id="co-stage-trio" aria-label="玩家国旗球、灵体与 JOJO 同屏">
+            <span class="flag-pingpong-orb" id="stage-flag-orb" aria-hidden="true"><img id="stage-flag-img" src="./assets/flags/cn.svg" alt=""></span>
+            <span class="co-stage-spirit" id="stage-spirit-slot" aria-hidden="true"></span>
+            <span id="stage-player-label">中国 · 旅人</span>
+            <span style="opacity:.35">×</span>
+            <img class="co-stage-jojo" src="./assets/jojo-coco-digital-human.jpg" alt="JOJO">
+          </div>
           <button type="button" class="call-coco-btn" id="call-coco-btn" aria-label="随时喊肖可可看看真实人物的球">
             <img src="./assets/coco-avatar.jpg" alt="肖可可">
             <span>喊肖可可</span>
@@ -2913,34 +3258,44 @@
     <section class="act" id="act-5" aria-label="镜中时刻">
       <div class="mirror-shell">
         <div class="mirror-cohort-line" id="mirror-cohort-line"></div>
-        <p class="mirror-timeline-callback" id="mirror-timeline-callback"></p>
         <div class="mirror-ask-row">
-          <div class="orbital-portal size-beat">
+          <span class="flag-pingpong-orb" id="mirror-flag-orb" style="width:40px;height:40px;" aria-hidden="true"><img id="mirror-flag-img" src="./assets/flags/cn.svg" alt=""></span>
+          <span class="co-stage-spirit" id="mirror-spirit-slot" style="width:36px;height:36px;" aria-hidden="true"></span>
+          <div class="orbital-portal size-beat" id="mirror-jojo-portal">
             <span class="orbital-ring" aria-hidden="true"></span>
             <img class="orbital-img" src="./assets/jojo-coco-digital-human.jpg" alt="JOJO 与 肖可可">
           </div>
-          <p class="mirror-ask-text" id="mirror-ask-text">点一下星点：哪几站是当年真的你，哪几站是刚才偷偷改写的？</p>
+          <p class="mirror-ask-text" id="mirror-ask-text">点星点可翻转真/改；或挑一个重大节点「回到那一年，换一个选择」：</p>
         </div>
 
+        <!-- Unified Single Undulating Trajectory + Integrated Node Metadata Strip (NO duplicate star row!) -->
         <div class="trajectory-wrap" id="trajectory-wrap" aria-label="人生轨迹起伏对比图">
           <div class="trajectory-legend" id="trajectory-legend">
             <span><i class="traj-swatch-dash" aria-hidden="true"></i>虚线＝默认主线</span>
             <span><i class="traj-swatch-solid" aria-hidden="true"></i>实线＝你走的路</span>
           </div>
-          <svg id="trajectory-svg" viewBox="0 0 640 126" preserveAspectRatio="xMidYMid meet" role="img" aria-label="默认主线与你走的路轨迹折线图"></svg>
+          <svg id="trajectory-svg" viewBox="0 0 640 132" preserveAspectRatio="xMidYMid meet" role="img" aria-label="默认主线与你走的路轨迹折线图"></svg>
+          <div class="traj-node-strip" id="traj-node-strip" role="list" aria-label="轨迹各重大节点"></div>
         </div>
-        <div class="star-track" id="star-track" role="list" aria-label="星点轨迹"></div>
-        <div class="compare-ledger" id="compare-ledger" aria-label="两条人生时间线逐年对照"></div>
+
+        <button type="button" class="compare-toggle-btn" id="compare-toggle-btn" aria-expanded="false">展开两条线对照 ▾</button>
+        <div class="compare-ledger" id="compare-ledger" aria-label="两条人生时间线结果对照与轨迹侧写">
+          <div class="china-summary-strip" id="china-summary-strip"></div>
+          <p class="mirror-timeline-callback" id="mirror-timeline-callback" style="margin:0 0 4px;text-align:center;max-width:100%;"></p>
+          <div id="compare-rows-host"></div>
+        </div>
 
         <p class="mirror-insight" id="mirror-insight"></p>
 
         <div class="mirror-chart-area">
           <svg id="mirror-radar" viewBox="-150 -132 300 264" aria-label="五维透明发光星图"></svg>
           <p class="mirror-mbti-whisper" id="mirror-mbti-whisper"></p>
+          <button type="button" class="whisper-link" id="balances-toggle-btn" aria-expanded="false">展开四条性格天平（游戏规则）▾</button>
+          <div class="mbti-balances-box" id="mbti-balances-box"></div>
         </div>
 
         <div class="next-note-wrap">
-          <input type="text" class="next-note-input" id="next-level-input" maxlength="48" placeholder="从今天的这一刻往后，你想给下一关留一句什么话？（可选）" aria-label="写给下一关的一句话">
+          <input type="text" class="next-note-input" id="next-level-input" maxlength="48" placeholder="下一关，你想给自己开一条什么新线？（可选）" aria-label="下一关想开的新线">
           <label class="next-note-check">
             <input type="checkbox" id="next-level-on-poster">
             <span>把这句话印在长图海报上（默认不印）</span>
@@ -2949,6 +3304,9 @@
 
         <div class="mirror-actions">
           <button type="button" class="cinema-btn-primary" id="save-poster-btn">存下这颗球（长图）</button>
+          <button type="button" class="cinema-btn-ghost" id="save-cn-report-btn" hidden>国服偏离报告（长图）</button>
+          <button type="button" class="cinema-btn-ghost" id="mirror-ch2-btn">第二章 · 关掉一句「应该」</button>
+          <button type="button" class="cinema-btn-ghost" id="mirror-seasons-btn">四季镜片预告</button>
           <button type="button" class="cinema-btn-ghost" id="mirror-roadmap-btn">接下来 →</button>
           <button type="button" class="cinema-btn-ghost" id="restart-ball-btn">换颗球再走一次</button>
         </div>
@@ -2990,6 +3348,7 @@
         <div class="peek-nodes" id="peek-nodes"></div>
         <div class="peek-actions">
           <button type="button" class="peek-link" id="peek-jojo-btn" hidden>看看 JOJO 的球</button>
+          <button type="button" class="peek-link" id="peek-open-archive-btn">打开完整球池与自建球</button>
           <button type="button" class="peek-link" id="peek-another-btn">换一组真实对照球</button>
           <button type="button" class="peek-link is-primary" id="peek-close-btn">合上</button>
         </div>
@@ -3078,8 +3437,9 @@
             <span class="roadmap-desc">它在这个世界里陪着你：你犹豫时过来蹭一蹭，你卡住时喊它一声，它还会叼来两颗别人的球给你作参照。</span>
           </button>
         </div>
-        <div style="display:flex;justify-content:center;padding-top:10px;">
-          <a class="cinema-btn-ghost" href="./deck.html" style="text-decoration:none;margin-right:10px;">看世界观与路线（演示版）→</a><button type="button" class="cinema-btn-ghost" id="open-blueprint-btn">看完整世界蓝图（全部构想 · 还待更新）→</button>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding-top:10px;">
+          <a class="cinema-btn-ghost" href="./deck.html" style="text-decoration:none;margin-right:10px;">看世界观与路线（演示版）→</a>
+          <button type="button" class="cinema-btn-ghost" id="open-blueprint-btn">看完整世界蓝图（全部构想 · 还待更新）→</button>
         </div>
       </div>
     </div>
@@ -3136,6 +3496,46 @@
         </div>
         <dl id="ch1-record-list" style="margin:0;"></dl>
         <div id="ch1-saved-others"></div>
+      </div>
+    </div>
+
+    <!-- OVERLAY 9: CHAPTER 2 ("关掉一句「应该」· 只改一个变量") -->
+    <div class="quiet-veil" id="ch2-veil" role="dialog" aria-modal="true" aria-labelledby="ch2-title">
+      <div class="veil-scroll-body" style="max-width:660px;">
+        <div class="veil-head">
+          <h3 class="veil-title" id="ch2-title">第二章 · 关掉一句「应该」</h3>
+          <button type="button" class="veil-close" id="ch2-close-btn">合上</button>
+        </div>
+        <div class="veil-scroll-list" id="ch2-body"></div>
+      </div>
+    </div>
+
+    <!-- OVERLAY 10: TABBED BALL ARCHIVE (REAL / ORDINARY FICTION / FUTURE IMAGINED / LOCAL MY BALL) -->
+    <div class="quiet-veil" id="archive-veil" role="dialog" aria-modal="true" aria-labelledby="archive-title">
+      <div class="veil-scroll-body" style="max-width:700px;">
+        <div class="veil-head">
+          <h3 class="veil-title" id="archive-title">人类乒乓球池（真实与虚构分栏）</h3>
+          <button type="button" class="veil-close" id="archive-close-btn">合上</button>
+        </div>
+        <div class="veil-scroll-list" id="archive-body"></div>
+      </div>
+    </div>
+
+    <!-- OVERLAY 11: FOUR-SEASON LENS PREVIEW -->
+    <div class="quiet-veil" id="seasons-veil" role="dialog" aria-modal="true" aria-labelledby="seasons-title">
+      <div class="veil-scroll-body" style="max-width:580px;">
+        <div class="veil-head">
+          <h3 class="veil-title" id="seasons-title">四季镜片预告 · 联机还待更新</h3>
+          <button type="button" class="veil-close" id="seasons-close-btn">合上</button>
+        </div>
+        <p style="margin:0;font-size:12.5px;color:rgba(245,240,230,0.68);line-height:1.65;">
+          邀请 4 位朋友分别点亮春夏秋冬四枚镜片，写下一句他们眼中的你，叠出「我眼中的自己 × 朋友眼中的我」双层星图。联机点亮功能还待更新，当前仅作预览与邀请文案参考。
+        </p>
+        <div class="seasons-grid" id="seasons-grid"></div>
+        <div style="display:flex;justify-content:center;gap:12px;padding-top:8px;">
+          <button type="button" class="cinema-btn-ghost" id="copy-seasons-invite-btn">复制四季邀请文案</button>
+          <span id="seasons-copy-status" style="font-size:12px;color:var(--gold);align-self:center;"></span>
+        </div>
       </div>
     </div>
   </main>
@@ -7255,6 +7655,15 @@ void main() {
   <!-- Earth Online v8-all Experience Engine -->
   <script type="module">
     import { CH1_MEDIA, createTimeField, LifeBook, createCh1Lifetime } from "./ch1-story.js";
+    import {
+      PLAYER_SPIRITS,
+      MBTI_POETIC_RHYTHMS,
+      computeFourBalances,
+      computeChinaTrajectorySummary,
+      SEASONS_PREVIEW,
+      mountChapter2Modal,
+      mountBallArchiveModal
+    } from "./legacy-pack.js";
     const CORE = window.__EARTH_THREE__;
 
     // Real Ping-Pong Ball Touch Audio from Chapter 1 (giddster, Freesound, CC0)
@@ -7383,6 +7792,8 @@ void main() {
         uniform float opacity;
         uniform vec3 lightTint;
         uniform float heroBoost;
+        uniform sampler2D flagTex;
+        uniform float useFlag;
         float speckle(vec2 p) {
           vec3 q = fract(vec3(p.xyx) * .1031);
           q += dot(q, q.yzx + 33.33);
@@ -7390,23 +7801,29 @@ void main() {
         }
         void main() {
           vec3 n = normalize(viewNormal);
+          vec3 ln = normalize(localNormal);
           vec3 key = normalize(vec3(-.56, .76, .56));
           float light = smoothstep(-.72, .84, dot(n, key));
-          vec3 shadowCol = vec3(.26, .29, .36) * mix(vec3(1.0), lightTint, 0.25);
-          vec3 litCol = mix(vec3(.96, .98, 1.0), lightTint, 0.36);
-          vec3 color = mix(shadowCol, litCol, light);
+          vec3 baseWhite = mix(vec3(.96, .98, 1.0), lightTint, 0.36);
+          if (useFlag > 0.5) {
+            vec2 suv = vec2(atan(ln.x, ln.z) / 6.2831853 + 0.5, asin(clamp(ln.y, -1.0, 1.0)) / 3.1415926 + 0.5);
+            vec3 flagCol = texture2D(flagTex, suv).rgb;
+            baseWhite = mix(baseWhite, flagCol, 0.84);
+          }
+          vec3 shadowCol = baseWhite * vec3(.28, .31, .38);
+          vec3 color = mix(shadowCol, baseWhite, light);
           float fresnel = pow(1. - max(n.z, 0.), 2.2);
           color += mix(vec3(.09, .14, .24), lightTint * .24, 0.45) * fresnel * (1.0 + heroBoost * 0.8);
           float softGlint = pow(max(dot(n, normalize(key + vec3(0., 0., 1.))), 0.), 14.);
-          color += vec3(.06, .055, .045) * softGlint * (1.0 + heroBoost * 0.6);
+          color += vec3(.10, .095, .085) * softGlint * (1.0 + heroBoost * 0.8);
           // Crisp ping-pong ball equatorial seam & subtle meridian mark so 3D rotation is unmistakably visible
-          float seam = dot(normalize(localNormal), normalize(vec3(.24, .86, .44)));
+          float seam = dot(ln, normalize(vec3(.24, .86, .44)));
           float aa = max(fwidth(seam) * .85, .0018);
           float groove = 1. - smoothstep(.0035, .0055 + aa, abs(seam));
           float lip = 1. - smoothstep(.0035, .0055 + aa, abs(seam - .014));
-          color += vec3(.048) * lip - vec3(.13, .12, .11) * groove;
+          color += vec3(.048) * lip - vec3(.14, .13, .12) * groove;
           // Delicate matte star-stamp dot on one pole of the ping-pong ball
-          float stamp = smoothstep(.982, .992, dot(normalize(localNormal), normalize(vec3(-.62, .48, .62))));
+          float stamp = smoothstep(.982, .992, dot(ln, normalize(vec3(-.62, .48, .62))));
           color = mix(color, mix(color, lightTint * 0.82, 0.35), stamp * 0.55);
           color += (speckle(gl_FragCoord.xy) - .5) * .014;
           gl_FragColor = vec4(color, opacity);
@@ -7437,10 +7854,29 @@ void main() {
       const haloSprite = new Sprite(haloMat);
       scene.add(haloSprite);
 
+      // 195-UN-flag texture support (only applied to the grabbed hero ping-pong ball; all other orbs stay white!)
+      const flagCanvas = document.createElement("canvas");
+      flagCanvas.width = 512; flagCanvas.height = 256;
+      const flagCtx = flagCanvas.getContext("2d");
+      flagCtx.fillStyle = "#f4f6fa";
+      flagCtx.fillRect(0, 0, 512, 256);
+      const flagTex = new CanvasTexture(flagCanvas);
+      flagTex.colorSpace = SRGBColorSpace;
+      let activeFlagIso2 = "";
+      let activeFlagImg = null;
+      let hasLoadedFlag = false;
+      const flagCache = new Map();
+
       const meshes = orbsSpec.map((spec) => {
         const mat = new ShaderMaterial({
           vertexShader, fragmentShader,
-          uniforms: { opacity: { value: 1 }, lightTint: { value: [1.0, 0.98, 0.92] }, heroBoost: { value: 0 } },
+          uniforms: {
+            opacity: { value: 1 },
+            lightTint: { value: [1.0, 0.98, 0.92] },
+            heroBoost: { value: 0 },
+            flagTex: { value: flagTex },
+            useFlag: { value: 0 }
+          },
           transparent: true
         });
         const mesh = new Mesh(spec.depth === undefined ? geoHi : geoLo, mat);
@@ -7559,7 +7995,7 @@ void main() {
         if (elapsed >= 1 && modeP >= 1) grabbed.from = { x: tgt.x, y: tgt.y, radius: tgt.r, tilt: grabbed.from.tilt };
         list[grabbed.index] = {
           x: hx, y: hy, zDepth: 1.2, radius: hr,
-          opacity: mode === "mirror" ? 0.36 : 0.97,
+          opacity: mode === "mirror" ? 0 : 0.97,
           rotX: heroRotX + curY * 0.32,
           rotY: heroRotY + curX * 0.42 + (reduced.matches ? 0 : (now - grabbed.start) * 0.00022),
           tilt: grabbed.from.tilt + (reduced.matches ? 0 : (now - grabbed.start) * 0.00012)
@@ -7591,19 +8027,22 @@ void main() {
             haloSprite.position.set(hero.x * w, (1 - hero.y) * h, hero.radius * 1.1 + 140);
             const hs = hero.radius * 5.0;
             haloSprite.scale.set(hs, hs, 1);
-            haloMat.opacity = mode === "lottery" ? 0.85 : (mode === "mirror" ? 0.22 : 0.42);
+            haloMat.opacity = mode === "lottery" ? 0.85 : (mode === "mirror" ? 0 : 0.42);
           } else {
             haloMat.opacity = 0;
           }
           meshes.forEach((mesh, idx) => {
             const s = states[idx];
+            mesh.visible = s.opacity > 0.01;
             const zOrder = (s.zDepth || 0) * 280 + s.radius * 1.4 + (grabbed && grabbed.index === idx ? 420 : 0);
             mesh.position.set(s.x * w, (1 - s.y) * h, zOrder);
             mesh.scale.setScalar(Math.max(1, s.radius));
             mesh.rotation.set(s.rotX, s.rotY, s.tilt);
             mesh.material.uniforms.opacity.value = s.opacity;
             mesh.material.uniforms.lightTint.value = curTint;
-            mesh.material.uniforms.heroBoost.value = (grabbed && grabbed.index === idx) ? 1.0 : 0.0;
+            const isHeroMesh = Boolean(grabbed && grabbed.index === idx);
+            mesh.material.uniforms.heroBoost.value = isHeroMesh ? 1.0 : 0.0;
+            mesh.material.uniforms.useFlag.value = (isHeroMesh && hasLoadedFlag) ? 1.0 : 0.0;
           });
           renderer.render(scene, camera);
         } else if (ctx2d) {
@@ -7619,6 +8058,7 @@ void main() {
           // Painter's algorithm sort by 3D zDepth so closer orbs cleanly overlap farther orbs
           const order = states.map((s, idx) => ({ s, idx })).sort((a, b) => (a.s.zDepth || 0) - (b.s.zDepth || 0));
           for (const { s, idx } of order) {
+            if (s.opacity <= 0.01) continue;
             const cx = s.x * w;
             const cy = s.y * h;
             const rad = Math.max(1.5, s.radius);
@@ -7628,7 +8068,7 @@ void main() {
             if (isHero && haloImg2d) {
               const hs = rad * 4.8;
               ctx2d.save();
-              ctx2d.globalAlpha = mode === "lottery" ? 0.85 : (mode === "mirror" ? 0.22 : 0.44);
+              ctx2d.globalAlpha = mode === "lottery" ? 0.85 : (mode === "mirror" ? 0 : 0.44);
               ctx2d.drawImage(haloImg2d, cx - hs / 2, cy - hs / 2, hs, hs);
               ctx2d.restore();
             }
@@ -7637,16 +8077,44 @@ void main() {
             ctx2d.globalAlpha = s.opacity;
             ctx2d.translate(cx, cy);
 
-            // 3D directional sphere lighting matching the WebGL GLSL shader
-            const grad = ctx2d.createRadialGradient(-rad * 0.34, -rad * 0.36, rad * 0.06, 0, 0, rad);
-            grad.addColorStop(0, `rgb(${tr}, ${tg}, ${tb})`);
-            grad.addColorStop(0.42, `rgb(${Math.round(tr * 0.82)}, ${Math.round(tg * 0.84)}, ${Math.round(tb * 0.88)})`);
-            grad.addColorStop(0.84, `rgb(${sr}, ${sg}, ${sb})`);
-            grad.addColorStop(1, `rgb(${Math.round(sr * 1.18)}, ${Math.round(sg * 1.24)}, ${Math.round(sb * 1.36)})`);
-            ctx2d.fillStyle = grad;
-            ctx2d.beginPath();
-            ctx2d.arc(0, 0, rad, 0, Math.PI * 2);
-            ctx2d.fill();
+            // 3D directional sphere lighting matching the WebGL GLSL shader (+ Flag wrap on hero ping-pong ball!)
+            if (isHero && hasLoadedFlag && activeFlagImg) {
+              ctx2d.save();
+              ctx2d.beginPath();
+              ctx2d.arc(0, 0, rad, 0, Math.PI * 2);
+              ctx2d.clip();
+              // Draw crisp SVG flag wrapped across the sphere with horizontal pan on drag rotation
+              const pan = Math.sin(heroRotY * 0.7) * rad * 0.24;
+              const fw = rad * 2.52, fh = rad * 2.04;
+              ctx2d.drawImage(activeFlagImg, -fw / 2 + pan, -fh / 2, fw, fh);
+              // Spherical 3D matte lighting + specular ping-pong sheen + curved bottom-right shadow
+              const shade = ctx2d.createRadialGradient(-rad * 0.36, -rad * 0.36, rad * 0.05, 0, 0, rad * 1.06);
+              shade.addColorStop(0, "rgba(255, 255, 255, 0.48)");
+              shade.addColorStop(0.28, "rgba(255, 255, 255, 0.08)");
+              shade.addColorStop(0.68, "rgba(10, 16, 28, 0.22)");
+              shade.addColorStop(1, "rgba(8, 12, 24, 0.68)");
+              ctx2d.fillStyle = shade;
+              ctx2d.fillRect(-rad, -rad, rad * 2, rad * 2);
+              // Specular ping-pong highlight dot
+              const spec = ctx2d.createRadialGradient(-rad * 0.36, -rad * 0.38, 0, -rad * 0.36, -rad * 0.38, rad * 0.42);
+              spec.addColorStop(0, "rgba(255, 255, 255, 0.42)");
+              spec.addColorStop(1, "rgba(255, 255, 255, 0)");
+              ctx2d.fillStyle = spec;
+              ctx2d.beginPath();
+              ctx2d.arc(0, 0, rad, 0, Math.PI * 2);
+              ctx2d.fill();
+              ctx2d.restore();
+            } else {
+              const grad = ctx2d.createRadialGradient(-rad * 0.34, -rad * 0.36, rad * 0.06, 0, 0, rad);
+              grad.addColorStop(0, `rgb(${tr}, ${tg}, ${tb})`);
+              grad.addColorStop(0.42, `rgb(${Math.round(tr * 0.82)}, ${Math.round(tg * 0.84)}, ${Math.round(tb * 0.88)})`);
+              grad.addColorStop(0.84, `rgb(${sr}, ${sg}, ${sb})`);
+              grad.addColorStop(1, `rgb(${Math.round(sr * 1.18)}, ${Math.round(sg * 1.24)}, ${Math.round(sb * 1.36)})`);
+              ctx2d.fillStyle = grad;
+              ctx2d.beginPath();
+              ctx2d.arc(0, 0, rad, 0, Math.PI * 2);
+              ctx2d.fill();
+            }
 
             // Project rotating 3D ping-pong equatorial seam (only on large/mid spheres)
             if (rad >= 14) {
@@ -7819,9 +8287,41 @@ void main() {
           if (grabbed && latestStates[grabbed.index]) grabbed.from = { ...latestStates[grabbed.index] };
           mode = nextMode; modeStart = performance.now();
         },
+        setActiveFlag(iso2) {
+          const code = String(iso2 || "").trim().toLowerCase();
+          if (!code) {
+            activeFlagIso2 = "";
+            activeFlagImg = null;
+            hasLoadedFlag = false;
+            return;
+          }
+          if (code === activeFlagIso2 && hasLoadedFlag) return;
+          activeFlagIso2 = code;
+          hasLoadedFlag = false;
+          const applyImg = (img) => {
+            if (activeFlagIso2 !== code) return;
+            activeFlagImg = img;
+            flagCtx.fillStyle = "#f4f6fa";
+            flagCtx.fillRect(0, 0, 512, 256);
+            // Wrap flag seamlessly twice horizontally for smooth 360-degree equirectangular rotation
+            flagCtx.drawImage(img, 0, 0, 256, 256);
+            flagCtx.drawImage(img, 256, 0, 256, 256);
+            flagTex.needsUpdate = true;
+            hasLoadedFlag = true;
+          };
+          if (flagCache.has(code)) {
+            applyImg(flagCache.get(code));
+            return;
+          }
+          const img = new Image();
+          img.onload = () => { flagCache.set(code, img); applyImg(img); };
+          img.onerror = () => { hasLoadedFlag = false; activeFlagImg = null; };
+          img.src = `./assets/flags/${code}.svg`;
+        },
         setMood(rgb) { targetTint = rgb; },
         reset() {
           grabbed = null; mode = "sea"; targetTint = [1.0, 0.98, 0.93];
+          activeFlagIso2 = ""; activeFlagImg = null; hasLoadedFlag = false;
           orbitYaw = orbitPitch = yawVel = pitchVel = heroNudgeX = heroNudgeY = 0;
         },
         getTelemetry() {
@@ -8242,30 +8742,51 @@ void main() {
           sceneImg: SCENE_ART.chinaChildhood,
           mood: MOODS.childhood,
           prompt: cohort
-            ? `${yr1} 年傍晚放学铃响。同班好多人赶往${cohort.primaryExtra}，你攥着一点零花钱。`
-            : (morningIndex === 0
-                ? "放学铃响，夕阳斜照在课桌微尘里。口袋里攥着一点零花钱。"
-                : "放学铃响，窗外掠过几只归巢的鸟。口袋里攥着一点零花钱。"),
+            ? `${yr1} 年傍晚放学铃响。同班好多人背着书包赶往${cohort.primaryExtra}，你攥着一点零花钱。`
+            : `${yr1} 年傍晚放学铃响。校门口排满接送的家长，有的同学赶去补习班，有的在操场追晚霞。`,
           choices: [
             {
-              text: "先按约定回家写完作业，把零花钱放进铁皮盒",
-              short: "回家写完攒铁盒",
+              text: "背上书包去补习班，先把功课和起跑线抓紧",
+              short: "背书包去补习班",
+              stageBadge: "起跑线达标",
               dataHint: childRateHint1,
-              deltas: { practice: 8, resilience: 4, creation: -3 },
+              deltas: { cognition: 10, practice: 6, creation: -5 },
               mbti: { I: 1, S: 2, J: 2 },
-              reply: "铁盒越来越沉。只是巷口那家糖水铺，后来搬走了。",
+              reply: "习题本写满了一摞，成绩单很稳。只是窗外的晚霞少看了好几个傍晚。",
               statEcho: echo1
             },
             {
-              text: "拉发小去操场踢到天黑，喊得嗓子都哑了",
-              short: "操场玩到天黑",
+              text: "先回家把作业写完，剩下的时间看闲书画画、攒进铁皮盒",
+              short: "回家写作业看闲书",
+              stageBadge: "自留小秩序",
               dataHint: childRateHint2,
-              deltas: { connection: 8, resilience: 6, cognition: -4 },
-              mbti: { E: 2, S: 1, F: 2 },
-              reply: "膝盖摔青了，笑声留在操场上。作业留给了深夜。",
+              deltas: { practice: 7, creation: 6, connection: -3 },
+              mbti: { I: 2, N: 1, J: 1 },
+              reply: "铁盒越来越沉，画本也慢慢厚起来。你很早就学会给自己留一小块自留地。",
               statEcho: echo1
             },
-            { ...childTimelineChoice, dataHint: childRateHint1 }
+            {
+              text: "不想去补习班，想在操场看晚霞、和发小疯玩到天黑",
+              short: "操场看晚霞疯玩",
+              timelineTag: morningIndex === 0 ? "07:00 细处线" : "07:01 慢一拍线",
+              dataHint: childRateHint1,
+              deltas: { connection: 8, creation: 7, cognition: -4 },
+              mbti: { E: 2, N: 1, P: 2 },
+              reply: "膝盖摔青了，笑声留在操场上。心里悄悄埋下一道微光刻痕。",
+              statEcho: echo1,
+              isDeviate: true,
+              warning: {
+                kicker: `CHINA SERVER · Lv.${age1} · 自主权限 0%（游戏规则）`,
+                title: "嘀——检测到偏离中国服务区默认路线",
+                quote: "“都是为你好，大家都是这么过来的。现在不学，以后怎么办？”",
+                body: `当前等级 Lv.${age1} · 自主权限 0%（游戏规则）。我也想陪你在操场多吹会儿风，可这时候方向盘还握在大人手里。`,
+                jojoLine: "这个年纪确实拧不过大人，先把这道微光刻痕收好。",
+                canBreakthrough: false,
+                pullbackBtn: "带着这道微光刻痕，回到路线",
+                scarBadge: "微光刻痕",
+                pullbackReply: "那点想在操场多看会儿晚霞的念头被温柔拉回，心里留下一道微光刻痕。"
+              }
+            }
           ]
         });
 
@@ -8341,17 +8862,14 @@ void main() {
           });
         }
 
-        // 2. Age 18 · Chinese Parents & Gaokao Dining Table (STRICTLY verified years only, ZERO subtraction!)
+        // 2. Age 18 · Chinese Parents & Gaokao Dining Table (Official MOE Gross Enrollment Rate + Relevant Choices Only!)
         const yr18 = birthYear + 18;
         const gkApp = chinaStats.gaokaoApplicantsByYear[String(yr18)];
         const edu18 = chinaStats.educationByYear[String(yr18)];
-        const rate18 = rFor(yr18);
-        const hint18Ter = rate18.tertiaryGrossEnrollPct
-          ? `${yr18} 年中国高等教育毛入学率 ${rate18.tertiaryGrossEnrollPct.value}%（UNESCO UIS / 世界银行）`
-          : (edu18?.collegeEnrollWan ? `${yr18} 年全国普通本专科招生 ${edu18.collegeEnrollWan} 万人（国家统计局）` : "");
-        const hint18Net = rate18.internetUsersPct
-          ? `${yr18} 年中国互联网使用率 ${rate18.internetUsersPct.value}%（ITU / 世界银行）`
-          : (rate18.urbanPopPct ? `${yr18} 年中国城镇人口比例 ${rate18.urbanPopPct.value}%（世界银行）` : "");
+        const moe18 = chinaRates?.moeTertiaryGrossEnrollByYear?.[String(yr18)];
+        const hint18Ter = moe18
+          ? `${yr18} 年全国高等教育毛入学率 ${moe18.value}%（${moe18.sourceName}）`
+          : "";
         let meta18 = `18 岁 · ${yr18} 年 · 中国式家长 · 饭桌`;
         if (gkApp) {
           meta18 = `18 岁 · ${yr18} 年 · 中国式家长 · 那年全国高考报名 ${gkApp.applicantsWan} 万人`;
@@ -8367,6 +8885,13 @@ void main() {
           statEcho18 = `${yr18} 年全国高考报名人数 ${gkApp.applicantsWan} 万人。`;
         }
 
+        const isMatureBand = currentAge >= 41;
+        const prompt18 = isMatureBand
+          ? `${yr18} 年盛夏，饭桌上谈的是毕业、定居与稳妥出路。爸妈又夹了一筷子菜，念叨着稳一点不吃亏。`
+          : (cohort
+            ? `饭桌上谁都没发火。爸妈夹了筷菜，念叨着${cohort.gaokaoMajors}稳一点好。`
+            : "饭桌上谁都没发火。爸妈只是又给你夹了一筷子菜，说稳一点好。");
+
         stations.push({
           id: "chinese-parents",
           age: 18,
@@ -8376,13 +8901,12 @@ void main() {
           timelineEcho: "父母也有他们自己的球——他们也是玩家，老玩家拿着 30 年前的攻略教你。",
           sceneImg: SCENE_ART.chinaDining,
           mood: MOODS.dining,
-          prompt: cohort
-            ? `饭桌上谁都没发火。爸妈夹了筷菜，念叨着${cohort.gaokaoMajors}稳一点好。`
-            : "饭桌上谁都没发火。爸妈只是又给你夹了一筷子菜，说稳一点好。",
+          prompt: prompt18,
           choices: [
             {
               text: "点点头，填了家里放心的那个专业",
               short: "填家里放心的专业",
+              stageBadge: "稳妥专业入场",
               dataHint: hint18Ter,
               deltas: { connection: 8, practice: 6, creation: -5 },
               mbti: { S: 2, F: 1, J: 2 },
@@ -8392,7 +8916,8 @@ void main() {
             {
               text: "放下筷子，还是填了心里惦记的那个",
               short: "填自己惦记的专业",
-              dataHint: edu18?.collegeEnrollWan ? `${yr18} 年全国普通本专科招生 ${edu18.collegeEnrollWan} 万人（国家统计局）` : hint18Ter,
+              stageBadge: "首次自主分叉",
+              dataHint: edu18?.collegeEnrollWan ? `${yr18} 年全国普通本专科招生 ${edu18.collegeEnrollWan} 万人（国家统计局）` : "",
               deltas: { creation: 9, resilience: 6, connection: -5 },
               mbti: { N: 2, T: 1, P: 2 },
               reply: "门没摔响，但你听见了心跳。往后摔跤，得自己拍土。",
@@ -8413,7 +8938,8 @@ void main() {
             {
               text: "挑了个折中的志愿，两边都留条缝",
               short: "折中留条缝",
-              dataHint: hint18Net,
+              stageBadge: "协商平衡点",
+              dataHint: "",
               deltas: { cognition: 7, practice: 5, resilience: -4 },
               mbti: { N: 1, T: 2, J: 1 },
               reply: "两头都轻轻接住了。只是夜里偶尔会想，如果干脆点呢。",
@@ -8429,7 +8955,6 @@ void main() {
           const rate22 = rFor(yr22);
           const hint22Urb = rate22.urbanPopPct ? `${yr22} 年中国城镇人口占总人口比例 ${rate22.urbanPopPct.value}%（世界银行）` : "";
           const hint22Grad = edu22?.collegeGradWan ? `${yr22} 年全国普通本专科毕业生 ${edu22.collegeGradWan} 万人（国家统计局）` : "";
-          const hint22Net = rate22.internetUsersPct ? `${yr22} 年中国互联网使用率 ${rate22.internetUsersPct.value}%（ITU / 世界银行）` : "";
           const meta22 = edu22?.collegeGradWan
             ? `22 岁 · ${yr22} 年 · 那年全国普通、职业本专科毕业生 ${edu22.collegeGradWan} 万人`
             : `22 岁 · ${yr22} 年 · 毕业站台`;
@@ -8453,38 +8978,41 @@ void main() {
               : "行李箱轮子滚过站台。手机里躺着两个完全不同的去处。",
             choices: [
               {
-                text: "进大城公司或考上岸，接续大家都熟悉的下一步",
-                short: "去大城按部就班",
-                dataHint: hint22Urb || hint22Grad,
-                deltas: { practice: 9, cognition: 5, connection: -5 },
+                text: "去节奏快的一线大厂或成长型团队拼一把实战",
+                short: "进一线大厂拼实战",
+                stageBadge: "大厂实战入场",
+                dataHint: hint22Urb,
+                deltas: { practice: 10, cognition: 6, resilience: -5 },
                 mbti: { E: 1, N: 1, T: 2, J: 1 },
-                reply: "凌晨的地铁很亮，也确实很空。你学会了自己拧灯泡。",
+                reply: "凌晨的地铁很亮，成长和收入涨得很快。代价是留给发呆的空隙变窄了。",
                 statEcho: gradEcho
               },
               {
-                text: "回熟悉的城市，离熟人和晚饭近一点",
-                short: "回熟城近晚饭",
-                dataHint: hint22Grad || hint22Urb,
-                deltas: { connection: 9, resilience: 5, practice: -4 },
+                text: "进稳定平台、考编或回熟悉的城市，把生活底盘扎稳",
+                short: "考编稳步扎根",
+                stageBadge: "体面履历解锁",
+                dataHint: hint22Grad,
+                deltas: { connection: 9, resilience: 6, creation: -4 },
                 mbti: { S: 2, F: 2, J: 1 },
-                reply: "下班就能喝上热汤。只是偶尔刷到远方，会停一秒。",
+                reply: "下班就能喝上热汤，日子有秩序。只是偶尔刷到远方，会停一秒。",
                 statEcho: gradEcho
               },
               {
-                text: "先停一停，拿半年试试剧本之外的野路子",
-                short: "拿半年走野路",
-                dataHint: hint22Net,
-                deltas: { creation: 9, cognition: 5, practice: -5 },
+                text: "遵循自己内心想做的事——先停一停，试试独立创作、自由职业或剧本外的活法",
+                short: "遵循内心走自己的路",
+                stageBadge: "离开新手教程",
+                dataHint: "",
+                deltas: { creation: 10, practice: 6, connection: -4 },
                 mbti: { E: 1, N: 2, P: 2 },
-                reply: "兜里紧巴巴，眼睛却亮着。回来时同龄人已经升了两级。",
+                reply: "兜里紧巴巴、没人替你兜底，但眼睛亮着，时间第一次完完全全归自己。",
                 statEcho: gradEcho,
                 isDeviate: true,
                 warning: {
                   kicker: "CHINA SERVER · Lv.22 · 自主权限 75%（游戏规则）",
                   title: "警告：你正在离开中国服务区 22 年默认主线",
-                  quote: "“大家都进公司、考上岸了，你怎么能空窗或者瞎折腾？”",
+                  quote: "“大家都进大厂、考上岸了，你怎么能空窗或者瞎折腾？”",
                   body: "当前等级 Lv.22 · 自主权限 75%（游戏规则）。亲戚的关切、同龄人的进度条都在滴答作响，这一次，你扛得住这份惯性。",
-                  jojoLine: "继续主线很稳，走出主线很野——两头都算数。",
+                  jojoLine: "进大厂很猛，遵循内心很野——两条路都算数。",
                   canBreakthrough: true,
                   confirmBtn: "硬扛警告，坚持走出自己的路",
                   backBtn: "先回到主线看看",
@@ -8495,7 +9023,7 @@ void main() {
           });
         }
 
-        // 4. Mid-journey station (only if currentAge >= 26)
+        // 4. Mid-journey station (Adapts across 3 v4 age bands: 26-40 vs 41-65!)
         if (currentAge >= 26) {
           const idealAge = Math.round((22 + currentAge) / 2);
           let age4 = Math.min(currentAge - 1, Math.max(25, idealAge));
@@ -8519,22 +9047,27 @@ void main() {
             ? `${yr4} 年全国结婚登记 ${mar4.couplesWan} 万对；七普显示 2020 年全国平均初婚年龄 ${census2020MarriageAge} 岁（2010 年为 ${census2010MarriageAge} 岁）。`
             : `七普显示 2020 年全国平均初婚年龄 ${census2020MarriageAge} 岁（2010 年为 ${census2010MarriageAge} 岁）。`;
 
+          const prompt4 = isMatureBand
+            ? `${yr4} 年，工作已经独当一面，肩上的角色也越来越多——事业、家人、健康、自己，每一件都在轻轻敲门。`
+            : (cohort
+              ? `下班后你在楼下多坐了十分钟。心里冒出念头：${cohort.clockImpulse}。`
+              : "日子像上了发条。某天下班，你在楼下多坐了十分钟。");
+
           stations.push({
             id: "midway",
             age: age4,
             year: yr4,
             metaLine: `${meta4} · Lv.${age4} · 自主权限 90%`,
             anchorLine: anchorFor(yr4),
-            timelineEcho: `沿 ${morning.clock}「${morning.memory}」走到 ${age4} 岁`,
+            timelineEcho: `走到 ${age4} 岁这一站 · 社会时钟与自己的节奏交汇`,
             sceneImg: SCENE_ART.chinaBench,
             mood: MOODS.dusk,
-            prompt: cohort
-              ? `下班后你在楼下多坐了十分钟。心里冒出念头：${cohort.clockImpulse}。`
-              : "日子像上了发条。某天下班，你在楼下多坐了十分钟。",
+            prompt: prompt4,
             choices: [
               {
-                text: "把发条再拧紧一点，冲一冲眼前那道坎",
-                short: "拧紧发条冲一冲",
+                text: isMatureBand ? "全力托举起家庭与身边人的安稳，扛起最实在的责任" : "把发条再拧紧一点，冲一冲眼前那道坎",
+                short: isMatureBand ? "扛起家庭与安稳" : "拧紧发条冲一冲",
+                stageBadge: "大部队同步中",
                 dataHint: hint4Urb,
                 deltas: { practice: 8, resilience: 6, connection: -4 },
                 mbti: { T: 2, J: 2 },
@@ -8542,9 +9075,10 @@ void main() {
                 statEcho: marEcho
               },
               {
-                text: "推掉一半局，留出晚上做点没用但喜欢的事",
-                short: "留夜给喜欢的事",
-                dataHint: `七普：2020 年全国平均初婚年龄 ${census2020MarriageAge} 岁（2010 年 ${census2010MarriageAge} 岁）`,
+                text: isMatureBand ? "做一次中场转弯，换赛道或重拾年轻时的热爱" : "推掉一半局，留出晚上做点没用但喜欢的事",
+                short: isMatureBand ? "中场转弯重拾热爱" : "留夜给喜欢的事",
+                stageBadge: "清醒转向",
+                dataHint: "",
                 deltas: { creation: 8, resilience: 5, practice: -4 },
                 mbti: { I: 2, N: 2, P: 2 },
                 reply: "晚上有了自己的呼吸。代价是，白天得忍住别跟人比。",
@@ -8563,8 +9097,9 @@ void main() {
                 }
               },
               {
-                text: "给老友发了条消息，约顿不谈工作的饭",
+                text: "给老友发了条消息，约顿不谈工作的饭，聊聊成家与生活",
                 short: "约老友吃顿闲饭",
+                stageBadge: "人间烟火气",
                 dataHint: hint4Mar,
                 deltas: { connection: 9, cognition: 4, practice: -3 },
                 mbti: { E: 2, F: 2, P: 1 },
@@ -8575,13 +9110,17 @@ void main() {
           });
         }
 
-        // 5. Present Moment (Stops strictly at player's currentAge in 2026! Age-based Lv & Autonomy 100%)
+        // 5. Present Moment (Adapts cleanly to young 18-25 / mid 26-40 / mature 41-65!)
         const mar2024 = chinaStats.marriageByYear["2024"]?.couplesWan;
-        const rate25 = rFor(2025);
         const presentMeta = `${currentAge} 岁 · ${nowYear} 年 · Lv.${currentAge} · 自主权限 100%`;
         const presentStatEcho = currentAge >= 25
           ? `2024 年我国居民人均预期寿命达 ${latestLifeExp} 岁，同年全国结婚登记 ${mar2024} 万对。`
           : `2024 年我国居民人均预期寿命达 ${latestLifeExp} 岁——默认路线走到你现在的 ${currentAge} 岁为止。`;
+        const presentPrompt = currentAge <= 25
+          ? `走到 ${currentAge} 岁的今天，很多路才刚铺开。下一拍，你更想先试哪一边？`
+          : (isMatureBand
+            ? `走到 ${currentAge} 岁的今天，看过了很多风景。此刻哪一种节奏最像你？`
+            : "镜子前站着此刻的你。窗外天快亮了，下一拍打算怎么起？");
 
         stations.push({
           id: "present",
@@ -8589,26 +9128,26 @@ void main() {
           year: nowYear,
           metaLine: presentMeta,
           anchorLine: "",
-          timelineEcho: morningIndex === 0
-            ? "窗外又是七点。光穿过指缝，照在此刻的桌上。"
-            : "窗外七点零一。一声鸟鸣掠过，照见此刻的你。",
+          timelineEcho: "",
           sceneImg: SCENE_ART.morning,
           mood: MOODS.dawn,
-          prompt: "镜子前站着此刻的你。窗外天快亮了，下一拍打算怎么起？",
+          prompt: presentPrompt,
           choices: [
             {
-              text: "先把手头这局打深，不急着换场",
-              short: "把手头这局打深",
-              dataHint: rate25.urbanPopPct ? `2025 年中国城镇人口占总人口比例 ${rate25.urbanPopPct.value}%（世界银行）` : "",
+              text: isMatureBand ? "把阅历和日常烟火放在第一位，按自己的步频呼吸" : "先把手头这局打深，不急着换场",
+              short: isMatureBand ? "按自己步频呼吸" : "把手头这局打深",
+              stageBadge: "深耕此刻",
+              dataHint: "",
               deltas: { practice: 8, resilience: 6, creation: -3 },
               mbti: { S: 2, T: 1, J: 2 },
               reply: "稳稳扎根也挺好。慢一点的树，风刮不倒。",
               statEcho: presentStatEcho
             },
             {
-              text: "换一张新地图，哪怕从零攒经验",
-              short: "换张新地图重攒",
-              dataHint: rate25.internetUsersPct ? `2025 年中国互联网使用率 ${rate25.internetUsersPct.value}%（ITU / 世界银行）` : "",
+              text: isMatureBand ? "带着阅历拥抱新工具，把经验长成新作品" : "换一张新地图，哪怕从零攒经验",
+              short: isMatureBand ? "阅历长成新作品" : "换张新地图重攒",
+              stageBadge: "开启新地图",
+              dataHint: "",
               deltas: { creation: 8, cognition: 6, resilience: -4 },
               mbti: { N: 2, P: 2 },
               reply: "重新当新手会有点慌，但风吹在脸上是真的。",
@@ -8617,6 +9156,7 @@ void main() {
             {
               text: "慢半拍，先把身边的人和日子过清楚",
               short: "慢半拍过清日子",
+              stageBadge: "照见当下",
               dataHint: `2024 年我国居民人均预期寿命 ${latestLifeExp} 岁（国家卫健委）`,
               deltas: { connection: 8, resilience: 5, practice: -4 },
               mbti: { I: 1, F: 2, S: 1 },
@@ -8641,6 +9181,8 @@ void main() {
         const lex = ind.lifeExpectancy?.value;
         const lexM = ind.lifeExpectancyMale?.value;
         const lexF = ind.lifeExpectancyFemale?.value;
+        const urb = ind.urbanPopPct;
+        const gni = ind.gniPerCapitaUsd;
         const capAge = maxAgeCap != null ? maxAgeCap : (lex ? Math.round(lex) : 70);
 
         const stations = [];
@@ -8898,7 +9440,6 @@ void main() {
 
         // Station 5: Age 22 · Higher Education & Urbanization — ONLY if tertiaryGrossEnrollPct or urbanPopPct exists!
         const ter = ind.tertiaryGrossEnrollPct;
-        const urb = ind.urbanPopPct;
         if (capAge >= 22 && (ter || urb)) {
           const meta22 = ter
             ? `22 岁 · ${name} · 高等教育毛入学率 ${ter.value}%（${ter.year} 年，UNESCO UIS）`
@@ -8994,7 +9535,6 @@ void main() {
         }
 
         // Final Station: Adulthood / Livelihood & Life Horizon (UN WPP 2024 + WB GNI)
-        const gni = ind.gniPerCapitaUsd;
         const medAge = ind.medianAge?.value;
         const tfr = ind.totalFertilityRate?.value;
         const mac = ind.meanAgeChildbearing?.value;
@@ -9354,8 +9894,9 @@ void main() {
       fetch("./data/balls.json").then((r) => r.json()),
       fetch("./data/jojo-ball.json").then((r) => r.ok ? r.json() : null).catch(() => null),
       fetch("./data/blueprint.json").then((r) => r.ok ? r.json() : null).catch(() => null),
-      fetch("./data/worldview-audio.json").then((r) => r.ok ? r.json() : null).catch(() => null)
-    ]).then(([serversData, worldLifeData, chinaStats, chinaRates, birthdaysData, ballsData, jojoData, blueprintData, wvAudioCfg]) => {
+      fetch("./data/worldview-audio.json").then((r) => r.ok ? r.json() : null).catch(() => null),
+      fetch("./data/fictional-balls.json").then((r) => r.ok ? r.json() : null).catch(() => null)
+    ]).then(([serversData, worldLifeData, chinaStats, chinaRates, birthdaysData, ballsData, jojoData, blueprintData, wvAudioCfg, fictionalData]) => {
       state.serversData = serversData;
       state.worldLifeData = worldLifeData;
       state.chinaStats = chinaStats;
@@ -9363,7 +9904,8 @@ void main() {
       state.birthdaysData = birthdaysData;
       state.ballsData = ballsData;
       state.blueprintData = blueprintData;
-      state.wvAudioCfg = wvAudioCfg || { available: false, src: "./assets/jojo-worldview.m4a", cuesSec: [0, 6.5, 13.5, 20.5] };
+      state.fictionalBallsData = fictionalData;
+      state.wvAudioCfg = wvAudioCfg || { available: false, src: "./assets/jojo-worldview.m4a", cuesSec: [0, 6.4, 15.0, 25.7] };
       if (jojoData && jojoData.confirmed === true && jojoData.ball) {
         state.jojoBall = jojoData.ball;
         const jojoBtn = document.getElementById("peek-jojo-btn");
@@ -9382,7 +9924,123 @@ void main() {
       renderServersDirectory("");
       renderSourcesDirectory();
       renderBlueprint();
+      initLegacyPackUi();
       maybeStartWorldviewOnFirstVisit();
+    });
+
+    /* --- V8 BATCH 2: PLAYER FLAG BALL, 4 SPIRITS, CO-STAGE, BADGES, MOOD AURA, CH2, BALL ARCHIVE & SEASONS --- */
+    state.spiritId = "dawn";
+    state.playerNick = "旅人";
+    state.compareExpanded = false;
+    state.balancesExpanded = false;
+    const ch2Veil = document.getElementById("ch2-veil");
+    const archiveVeil = document.getElementById("archive-veil");
+    const seasonsVeil = document.getElementById("seasons-veil");
+    let ch2Ctrl = null;
+    let archiveCtrl = null;
+    let badgeToastTimer = null;
+
+    function getActiveSpirit() {
+      return PLAYER_SPIRITS.find((s) => s.id === state.spiritId) || PLAYER_SPIRITS[0];
+    }
+    function hideBadgeToast() {
+      const el = document.getElementById("badge-toast");
+      if (badgeToastTimer) { clearTimeout(badgeToastTimer); badgeToastTimer = null; }
+      if (el) el.classList.remove("is-show");
+    }
+    function showBadgeToast(label) {
+      const el = document.getElementById("badge-toast");
+      if (!el || !label) return;
+      el.textContent = `✦ 获得过关徽章：${label}`;
+      el.classList.add("is-show");
+      if (badgeToastTimer) clearTimeout(badgeToastTimer);
+      badgeToastTimer = setTimeout(() => el.classList.remove("is-show"), 2200);
+    }
+    function setJojoMood(mood) {
+      const portals = [jojoHeroPortal, document.getElementById("mirror-jojo-portal"), document.querySelector("#jojo-beat .orbital-portal")].filter(Boolean);
+      portals.forEach((p) => {
+        p.classList.remove("mood-calm", "mood-nudge", "mood-warning", "mood-aha");
+        if (mood) p.classList.add("mood-" + mood);
+      });
+    }
+    function syncPlayerFlagAndSpirit(server) {
+      const srv = server || state.activeServer || state.drawnServer || getServerByIso3("CHN");
+      const iso2 = (srv?.iso2 || "CN").toLowerCase();
+      const flagUrl = `./assets/flags/${iso2}.svg`;
+      orbSea.setActiveFlag(iso2);
+      const stImg = document.getElementById("stage-flag-img");
+      const miImg = document.getElementById("mirror-flag-img");
+      if (stImg) { stImg.src = flagUrl; stImg.alt = `${srv?.nameZh || ""}国旗`; }
+      if (miImg) { miImg.src = flagUrl; miImg.alt = `${srv?.nameZh || ""}国旗`; }
+      const sp = getActiveSpirit();
+      const s1 = document.getElementById("stage-spirit-slot");
+      const s2 = document.getElementById("mirror-spirit-slot");
+      if (s1) s1.innerHTML = sp.svg;
+      if (s2) s2.innerHTML = sp.svg;
+      const lbl = document.getElementById("stage-player-label");
+      const trio = document.getElementById("co-stage-trio");
+      if (lbl) lbl.textContent = `${srv?.nameZh || "中国"} · ${state.playerNick || "旅人"}`;
+      if (trio) trio.title = `${srv?.nameZh || "中国"} · ${state.playerNick || "旅人"}（${sp.name}）× JOJO & 肖可可`;
+    }
+    function initLegacyPackUi() {
+      // 4-spirit picker in Act 3
+      const spRow = document.getElementById("spirit-picker-row");
+      if (spRow && !spRow.childElementCount) {
+        PLAYER_SPIRITS.forEach((sp) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "spirit-chip" + (sp.id === state.spiritId ? " is-selected" : "");
+          btn.dataset.spirit = sp.id;
+          btn.innerHTML = `<span class="sp-icon">${sp.svg}</span><span>${sp.name}</span>`;
+          btn.addEventListener("click", () => {
+            state.spiritId = sp.id;
+            spRow.querySelectorAll(".spirit-chip").forEach((c) => c.classList.toggle("is-selected", c.dataset.spirit === sp.id));
+            syncPlayerFlagAndSpirit();
+          });
+          spRow.appendChild(btn);
+        });
+      }
+      const nickIn = document.getElementById("player-nick-input");
+      if (nickIn) {
+        nickIn.addEventListener("input", () => {
+          state.playerNick = nickIn.value.trim() || "旅人";
+          syncPlayerFlagAndSpirit();
+        });
+      }
+      // Chapter 2 & Tabbed Ball Archive & Seasons Preview
+      ch2Ctrl = mountChapter2Modal({ host: ch2Veil });
+      archiveCtrl = mountBallArchiveModal({
+        host: archiveVeil,
+        getRealBalls: () => state.ballsData?.balls || [],
+        getJojoBall: () => state.jojoBall,
+        getFictionalBalls: () => state.fictionalBallsData?.balls || []
+      });
+      const sg = document.getElementById("seasons-grid");
+      if (sg && !sg.childElementCount) {
+        sg.innerHTML = SEASONS_PREVIEW.map((s) => `<div class="season-card"><strong>${s.name}</strong><p>${s.prompt}</p></div>`).join("");
+      }
+      syncPlayerFlagAndSpirit(getServerByIso3("CHN"));
+    }
+
+    document.getElementById("opening-ch2-btn")?.addEventListener("click", () => ch2Ctrl?.open());
+    document.getElementById("mirror-ch2-btn")?.addEventListener("click", () => ch2Ctrl?.open());
+    document.getElementById("ch2-close-btn")?.addEventListener("click", () => ch2Veil?.classList.remove("is-open"));
+    ch2Veil?.addEventListener("click", (e) => { if (e.target === ch2Veil) ch2Veil.classList.remove("is-open"); });
+
+    document.getElementById("ball-archive-btn")?.addEventListener("click", () => archiveCtrl?.open("real"));
+    document.getElementById("opening-archive-btn")?.addEventListener("click", () => archiveCtrl?.open("real"));
+    document.getElementById("peek-open-archive-btn")?.addEventListener("click", () => { peekVeil.classList.remove("is-open"); archiveCtrl?.open("ordinary"); });
+    document.getElementById("archive-close-btn")?.addEventListener("click", () => archiveVeil?.classList.remove("is-open"));
+    archiveVeil?.addEventListener("click", (e) => { if (e.target === archiveVeil) archiveVeil.classList.remove("is-open"); });
+
+    document.getElementById("mirror-seasons-btn")?.addEventListener("click", () => seasonsVeil?.classList.add("is-open"));
+    document.getElementById("seasons-close-btn")?.addEventListener("click", () => seasonsVeil?.classList.remove("is-open"));
+    seasonsVeil?.addEventListener("click", (e) => { if (e.target === seasonsVeil) seasonsVeil.classList.remove("is-open"); });
+    document.getElementById("copy-seasons-invite-btn")?.addEventListener("click", () => {
+      const text = "我在玩《地球 Online》，想邀请你替我点亮春夏秋冬里的一枚镜片，写一句你眼中的我（联机点亮功能即将更新）。";
+      navigator.clipboard?.writeText(text).catch(() => {});
+      const st = document.getElementById("seasons-copy-status");
+      if (st) st.textContent = "邀请文案已复制（联机功能还待更新）";
     });
 
     /* --- JOJO & XIAO COCO 4-SCREEN WORLDVIEW PROLOGUE --- */
@@ -9574,7 +10232,7 @@ void main() {
       else finishWorldview(true);
     });
     document.getElementById("rewatch-worldview-btn")?.addEventListener("click", () => {
-      [warningVeil, peekVeil, posterVeil, serversVeil, sourcesVeil, roadmapVeil, blueprintVeil, ch1PickVeil, ch1ProfileVeil].forEach((v) => v?.classList.remove("is-open"));
+      [warningVeil, peekVeil, posterVeil, serversVeil, sourcesVeil, roadmapVeil, blueprintVeil, ch1PickVeil, ch1ProfileVeil, ch2Veil, archiveVeil, seasonsVeil].forEach((v) => v?.classList.remove("is-open"));
       if (ch1YearsEl) ch1YearsEl.hidden = true;
       document.body.classList.remove("is-timeline-visual", "is-ch1-mode");
       startWorldviewPrologue();
@@ -9662,6 +10320,7 @@ void main() {
       document.body.classList.toggle("is-timeline-visual", isTimeline);
       if (k !== "wv") stopWorldviewMedia();
       if (k !== "3t") morningField.set("");
+      if (k !== "4") hideBadgeToast();
       clearNudge();
     }
 
@@ -9755,7 +10414,8 @@ void main() {
         btn.dataset.iso3 = s.iso3;
 
         const nCol = document.createElement("div");
-        nCol.innerHTML = `<div class="server-row-name"></div><div class="server-row-sub"></div>`;
+        const iso2 = (s.iso2 || "").toLowerCase();
+        nCol.innerHTML = `<div class="server-name-wrap">${iso2 ? `<img class="server-flag" src="./assets/flags/${iso2}.svg" alt="${s.nameZh}国旗" loading="lazy">` : ""}<div class="server-row-name"></div></div><div class="server-row-sub"></div>`;
         nCol.querySelector(".server-row-name").textContent = s.nameZh;
         nCol.querySelector(".server-row-sub").textContent = `${s.unStatus} · 预期寿命 ${s.lifeExpectancy != null ? s.lifeExpectancy.toFixed(1) + " 岁" : "暂无数据"}`;
 
@@ -9848,6 +10508,11 @@ void main() {
         url: "https://freesound.org/people/giddster/", dataYear: "CC0 1.0", fetchedDate: "2026-12-25",
         evidence: "复用自第一版《地球 Online》内置触球录音：giddster，Freesound，CC0。"
       });
+      allSources.push({
+        name: "195 国国旗矢量图标致谢 · flag-icons v7.9.0（MIT License，仅收录联合国 195 个服务区）",
+        url: "https://github.com/lipis/flag-icons", dataYear: "v7.9.0 / MIT", fetchedDate: "2026-12-25",
+        evidence: "离线打包 195 面联合国会员国与观察员国 4:3 SVG 国旗，存放于 v8-all/assets/flags/。"
+      });
 
       // 2b. 366-day Wikipedia Birthdays & China Choice Rates provenance
       if (state.birthdaysData) {
@@ -9861,15 +10526,17 @@ void main() {
           evidence: dRec?.people?.[0]?.evidence || `共预抓 ${state.birthdaysData.daysCovered} 天、${state.birthdaysData.totalPeople} 位人物（离线本地打包）。`
         });
       }
-      if (state.chinaRates?.byYear) {
+      if (state.chinaRates?.moeTertiaryGrossEnrollByYear) {
         const y18 = String(state.birthYear + 18);
-        const r18 = state.chinaRates.byYear[y18]?.tertiaryGrossEnrollPct;
-        if (r18) {
+        const moe18 = state.chinaRates.moeTertiaryGrossEnrollByYear[y18] || state.chinaRates.moeTertiaryGrossEnrollByYear["2024"];
+        if (moe18) {
           allSources.push({
-            name: `中国选择旁真实数据（${y18} 年高等教育毛入学率 ${r18.value}%）：${r18.sourceName}`,
-            url: r18.url, dataYear: r18.year, fetchedDate: r18.fetchedDate, evidence: r18.evidence
+            name: `中国 18 岁站官方高等教育毛入学率（${moe18.year} 年 ${moe18.value}%）：${moe18.sourceName}`,
+            url: moe18.url, dataYear: String(moe18.year), fetchedDate: moe18.fetchedDate, evidence: moe18.evidence
           });
         }
+      }
+      if (state.chinaRates?.byYear) {
         const y22 = String(state.birthYear + 22);
         const r22 = state.chinaRates.byYear[y22]?.urbanPopPct;
         if (r22) {
@@ -9952,6 +10619,7 @@ void main() {
     function showLotteryResult(server) {
       state.drawnServer = server;
       state.activeServer = server;
+      syncPlayerFlagAndSpirit(server);
       document.getElementById("lottery-top-meta").textContent =
         `真实概率抽签 · 联合国 195 个服务区 · ${server.serverStatus}`;
       document.getElementById("lottery-server-name").textContent = server.nameZh;
@@ -10066,7 +10734,8 @@ void main() {
       birthDayInput.value = String(state.birthDay);
       birthDayInput.max = String(maxD);
 
-      const srv = getServerByIso3(state.ownServerIso3) || { nameZh: "中国" };
+      const srv = getServerByIso3(state.ownServerIso3) || { nameZh: "中国", iso2: "CN", iso3: "CHN" };
+      syncPlayerFlagAndSpirit(srv);
       document.getElementById("own-server-name").textContent = srv.nameZh;
       yearAgeEcho.textContent = `2026 年 · ${state.age} 岁（Lv.${state.age}）· ${srv.nameZh}服务区`;
     }
@@ -10546,6 +11215,9 @@ void main() {
       applyDeltas(choice.deltas);
 
       const pathKind = scarBadge ? "scar" : ((forkBadge || choice.isDeviate || choice.isAlt) ? "fork" : "main");
+      const stageBadge = forkBadge || scarBadge || choice.stageBadge || "";
+      if (stageBadge && state.activeServer?.iso3 === "CHN") showBadgeToast(stageBadge);
+      setJojoMood(forkBadge ? "warning" : (scarBadge ? "nudge" : "calm"));
       state.records.push({
         age: station.age,
         year: station.year,
@@ -10555,6 +11227,7 @@ void main() {
         mbti: choice.mbti,
         forkBadge,
         scarBadge,
+        stageBadge,
         pathKind,
         statsBefore,
         rewritten: false
@@ -10802,14 +11475,43 @@ void main() {
     document.getElementById("peek-close-btn").addEventListener("click", () => peekVeil.classList.remove("is-open"));
     peekVeil.addEventListener("click", (e) => { if (e.target === peekVeil) peekVeil.classList.remove("is-open"); });
 
-    /* --- ACT 5: Mirror Moment & Timeline Callback --- */
+    /* --- ACT 5: Mirror Moment (Unified Single Undulating Track + Collapsible Compare & Balances) --- */
     const mirrorCohortLine = document.getElementById("mirror-cohort-line");
     const mirrorTimelineCallback = document.getElementById("mirror-timeline-callback");
-    const starTrackEl = document.getElementById("star-track");
+    const trajNodeStripEl = document.getElementById("traj-node-strip");
+    const compareToggleBtn = document.getElementById("compare-toggle-btn");
     const compareLedgerEl = document.getElementById("compare-ledger");
+    const compareRowsHostEl = document.getElementById("compare-rows-host");
+    const chinaSummaryStripEl = document.getElementById("china-summary-strip");
     const mirrorInsightEl = document.getElementById("mirror-insight");
     const mirrorRadarEl = document.getElementById("mirror-radar");
     const mirrorMbtiEl = document.getElementById("mirror-mbti-whisper");
+    const balancesToggleBtn = document.getElementById("balances-toggle-btn");
+    const balancesBoxEl = document.getElementById("mbti-balances-box");
+    const saveCnReportBtn = document.getElementById("save-cn-report-btn");
+
+    function updateCompareToggleLabel() {
+      if (!compareToggleBtn) return;
+      const hasCompare = Boolean(state.referenceRun && state.referenceRun.serverIso3 === state.activeServer?.iso3);
+      compareToggleBtn.setAttribute("aria-expanded", String(state.compareExpanded));
+      if (hasCompare) {
+        compareToggleBtn.textContent = state.compareExpanded ? "收起对照与轨迹侧写 ▴" : "展开两条线对照与侧写 ▾";
+      } else {
+        compareToggleBtn.textContent = state.compareExpanded ? "收起轨迹侧写与徽章 ▴" : "展开轨迹侧写与徽章 ▾";
+      }
+    }
+
+    compareToggleBtn?.addEventListener("click", () => {
+      state.compareExpanded = !state.compareExpanded;
+      compareLedgerEl.classList.toggle("is-visible", state.compareExpanded);
+      updateCompareToggleLabel();
+    });
+    balancesToggleBtn?.addEventListener("click", () => {
+      state.balancesExpanded = !state.balancesExpanded;
+      balancesBoxEl.classList.toggle("is-open", state.balancesExpanded);
+      balancesToggleBtn.setAttribute("aria-expanded", String(state.balancesExpanded));
+      balancesToggleBtn.textContent = state.balancesExpanded ? "收起四条性格天平 ▴" : "展开四条性格天平（游戏规则）▾";
+    });
 
     function getCohortSummaryLine() {
       const srv = state.activeServer || getServerByIso3("CHN");
@@ -10842,6 +11544,8 @@ void main() {
     }
 
     function enterMirrorMoment() {
+      hideBadgeToast();
+      state.compareExpanded = false;
       orbSea.setMode("mirror");
       orbSea.setMood([1.0, 0.92, 0.78]);
       setBackdrop("");
@@ -10853,75 +11557,103 @@ void main() {
     }
 
     function renderMirror() {
+      syncPlayerFlagAndSpirit();
+      setJojoMood("aha");
       mirrorCohortLine.textContent = getCohortSummaryLine();
       mirrorTimelineCallback.textContent = getTimelineCallbackText();
 
       document.getElementById("mirror-ask-text").textContent = state.entryMode === "own"
-        ? "点星点标记当年真/改；或挑一个重大节点「回到那一年，换一个选择」，看看最后的结果会怎么变："
-        : `你在「${state.activeServer?.nameZh}」走过这些节点。可点星点标记，或挑一个重大节点回去换一个选择：`;
+        ? "点轨迹上的节点可标记当年真/改；或挑一个重大节点「回到那一年，换一个选择」："
+        : `你在「${state.activeServer?.nameZh}」走过这些节点。点节点可标记，或回到任一重大节点换选：`;
 
-      starTrackEl.innerHTML = "";
-      state.records.forEach((rec, idx) => {
-        const wrap = document.createElement("div");
-        wrap.className = "star-node" + (rec.rewritten ? " is-rewritten" : "");
-        wrap.setAttribute("role", "listitem");
-
-        const toggleBtn = document.createElement("button");
-        toggleBtn.type = "button";
-        toggleBtn.style.cssText = "display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;";
-        toggleBtn.setAttribute("aria-pressed", String(rec.rewritten));
-        toggleBtn.dataset.index = String(idx);
-
-        const orb = document.createElement("span"); orb.className = "star-orb";
-        const ageSpan = document.createElement("span");
-        ageSpan.className = "star-age";
-        ageSpan.textContent = typeof rec.year === "number" ? `${rec.age} 岁 · ${rec.year}` : `${rec.age} 岁`;
-        const echoSpan = document.createElement("span"); echoSpan.className = "star-echo"; echoSpan.textContent = rec.short;
-        const stateSpan = document.createElement("span");
-        stateSpan.className = "star-state";
-        stateSpan.textContent = rec.rewritten
-          ? "改 · 改写这一站"
-          : (rec.forkBadge ? `叉 · ${rec.forkBadge}` : (rec.scarBadge ? `痕 · ${rec.scarBadge}` : "真 · 这一站"));
-
-        toggleBtn.append(orb, ageSpan, echoSpan, stateSpan);
-        toggleBtn.addEventListener("click", () => {
-          rec.rewritten = !rec.rewritten;
-          voice.playChime(rec.rewritten ? 698.46 : 587.33);
-          renderMirror();
-        });
-
-        wrap.append(toggleBtn);
-        // Only show "回到 X 岁，换一个选择" on major life nodes (schooling, gaokao, graduation, work, marriage, migration: age >= 6)
-        if (rec.age >= 6) {
-          const branchBtn = document.createElement("button");
-          branchBtn.type = "button";
-          branchBtn.className = "star-branch-btn";
-          branchBtn.dataset.branchIndex = String(idx);
-          branchBtn.textContent = `回到 ${rec.age} 岁，换一个选择`;
-          branchBtn.addEventListener("click", () => {
-            voice.playChime(622.25);
-            rewindToStation(idx);
-          });
-          wrap.appendChild(branchBtn);
+      // China descriptive summary (non-judgmental title + overlap % + collected badges)
+      const isChina = state.activeServer?.iso3 === "CHN";
+      if (saveCnReportBtn) saveCnReportBtn.hidden = !isChina;
+      if (chinaSummaryStripEl) {
+        if (isChina) {
+          const sum = computeChinaTrajectorySummary(state.records);
+          chinaSummaryStripEl.innerHTML =
+            `<span>轨迹侧写：<strong>「${sum.title}」</strong></span>` +
+            `<span>· 主线重合度 ${sum.complianceRate}%（仅描述走法，不分高低）</span>` +
+            sum.badges.map((b) => `<span class="badge-chip-mini">${b}</span>`).join("");
+          chinaSummaryStripEl.classList.add("is-visible");
+        } else {
+          chinaSummaryStripEl.classList.remove("is-visible");
+          chinaSummaryStripEl.innerHTML = "";
         }
+      }
 
-        starTrackEl.appendChild(wrap);
-      });
+      // Unified single-row metadata strip aligned directly under the undulating trajectory SVG (NO duplicate star row!)
+      if (trajNodeStripEl) {
+        trajNodeStripEl.style.setProperty("--node-count", String(Math.max(1, state.records.length)));
+        trajNodeStripEl.innerHTML = "";
+        state.records.forEach((rec, idx) => {
+          const cell = document.createElement("div");
+          cell.className = "traj-node-cell" + (rec.rewritten ? " is-rewritten" : "");
+          cell.setAttribute("role", "listitem");
+
+          const flipBtn = document.createElement("button");
+          flipBtn.type = "button";
+          flipBtn.className = "traj-node-flip";
+          flipBtn.setAttribute("aria-pressed", String(rec.rewritten));
+          flipBtn.dataset.index = String(idx);
+
+          const ageSpan = document.createElement("span");
+          ageSpan.className = "star-age";
+          ageSpan.textContent = typeof rec.year === "number" ? `${rec.age} 岁 · ${rec.year}` : `${rec.age} 岁`;
+          const echoSpan = document.createElement("span");
+          echoSpan.className = "star-echo";
+          echoSpan.textContent = rec.short;
+          const stateSpan = document.createElement("span");
+          stateSpan.className = "star-state";
+          stateSpan.textContent = rec.rewritten
+            ? "改 · 改写"
+            : (rec.forkBadge ? `叉 · ${rec.forkBadge}` : (rec.scarBadge ? `痕 · ${rec.scarBadge}` : "真 · 这一站"));
+          flipBtn.append(ageSpan, echoSpan, stateSpan);
+          flipBtn.addEventListener("click", () => {
+            rec.rewritten = !rec.rewritten;
+            voice.playChime(rec.rewritten ? 698.46 : 587.33);
+            renderMirror();
+          });
+          cell.appendChild(flipBtn);
+
+          if (rec.age >= 6) {
+            const branchBtn = document.createElement("button");
+            branchBtn.type = "button";
+            branchBtn.className = "star-branch-btn";
+            branchBtn.dataset.branchIndex = String(idx);
+            branchBtn.textContent = `回到 ${rec.age} 岁，换一个选择`;
+            branchBtn.addEventListener("click", () => {
+              voice.playChime(622.25);
+              rewindToStation(idx);
+            });
+            cell.appendChild(branchBtn);
+          }
+          trajNodeStripEl.appendChild(cell);
+        });
+      }
 
       const curMbti = guide.computeMbti(state.records);
+      const curPoetic = MBTI_POETIC_RHYTHMS[curMbti] || "星夜旅人";
       const curTopDim = [...DIMENSIONS].sort((a, b) => state.stats[b.key] - state.stats[a.key])[0];
 
-      // Render outcome-focused side-by-side comparison ("原来的线" vs "在 X 岁改选后的线")
-      compareLedgerEl.innerHTML = "";
-      if (state.referenceRun && state.referenceRun.serverIso3 === state.activeServer?.iso3) {
+      // Collapsible details drawer (collapsed by default: holds China title/overlap/badges + 2-line comparison!)
+      if (compareRowsHostEl) compareRowsHostEl.innerHTML = "";
+      const hasCompare = Boolean(state.referenceRun && state.referenceRun.serverIso3 === state.activeServer?.iso3);
+      const hasExpandable = hasCompare || isChina;
+      if (compareToggleBtn) {
+        compareToggleBtn.classList.toggle("is-visible", hasExpandable);
+        if (!hasExpandable) state.compareExpanded = false;
+        updateCompareToggleLabel();
+      }
+      compareLedgerEl.classList.toggle("is-visible", hasExpandable && state.compareExpanded);
+      if (hasCompare && compareRowsHostEl) {
         const ref = state.referenceRun;
-        compareLedgerEl.classList.add("is-visible");
         const head = document.createElement("div");
         head.className = "compare-head";
         head.textContent = `最终结果对照：原来的线  vs  在 ${ref.branchAge} 岁改选后的线（两条线不分好坏）`;
-        compareLedgerEl.appendChild(head);
+        compareRowsHostEl.appendChild(head);
 
-        // Outcome diff summary row first!
         const statDiffs = DIMENSIONS.map((d) => {
           const diff = state.stats[d.key] - (ref.endStats?.[d.key] ?? 50);
           if (!diff) return null;
@@ -10941,7 +11673,7 @@ void main() {
           `${ref.branchAge} 岁改选后的线：落点偏近 ${curMbti}（高点 ${curTopDim.label} ${state.stats[curTopDim.key]}，终点「${curLast}」）` +
           (statDiffs.length ? ` · 五维变化：${statDiffs.join("、")}` : " · 五维落点相近");
         outcomeRow.append(oTag, oBody);
-        compareLedgerEl.appendChild(outcomeRow);
+        compareRowsHostEl.appendChild(outcomeRow);
 
         state.records.forEach((cur, i) => {
           const prev = ref.records[i];
@@ -10959,14 +11691,12 @@ void main() {
             bodyCol.textContent = `${ref.branchAge} 岁改选后的线「${cur.short}」｜ 原来的线「${prev ? prev.short : "无"}」`;
           }
           row.append(ageCol, bodyCol);
-          compareLedgerEl.appendChild(row);
+          compareRowsHostEl.appendChild(row);
         });
-      } else {
-        compareLedgerEl.classList.remove("is-visible");
       }
 
       const rewrittenCount = state.records.filter((r) => r.rewritten).length;
-      if (state.referenceRun && state.referenceRun.serverIso3 === state.activeServer?.iso3) {
+      if (hasCompare) {
         mirrorInsightEl.textContent = `回到 ${state.referenceRun.branchAge} 岁换了一次选择，走到底的风景真的不一样了——两条线都没有对错。`;
       } else {
         mirrorInsightEl.textContent = guide.mirrorLine(rewrittenCount, state.records.length, state.entryMode === "own", state.age);
@@ -10977,8 +11707,17 @@ void main() {
       mirrorMbtiEl.innerHTML = "";
       mirrorMbtiEl.append("此刻的游戏气息偏近 ");
       const strong = document.createElement("strong");
-      strong.textContent = curMbti;
+      strong.textContent = `${curMbti} · ${curPoetic}`;
       mirrorMbtiEl.append(strong, " · 属于游戏规则与自我提问词汇，并非科学测量");
+
+      // Render collapsible 4 neutral cognitive balance scales (v4)
+      if (balancesBoxEl) {
+        const balances = computeFourBalances(state.records);
+        balancesBoxEl.innerHTML = balances.map((b) =>
+          `<div class="balance-row"><span>${b.negCode} ${b.negLabel}</span><div class="balance-track"><span class="balance-dot" style="left:${b.posPct}%"></span></div><span>${b.posLabel} ${b.posCode}</span></div>`
+        ).join("");
+        balancesBoxEl.classList.toggle("is-open", state.balancesExpanded);
+      }
     }
 
     function renderTrajectorySvg() {
@@ -11174,7 +11913,7 @@ void main() {
       return lines;
     }
 
-    async function generateCinemaPoster() {
+    async function generateCinemaPoster(reportMode = "mirror") {
       const W = 840, H = 1600;
       const c = document.createElement("canvas");
       c.width = W; c.height = H;
@@ -11214,84 +11953,108 @@ void main() {
       ctx.fillStyle = glint; ctx.fillRect(0, H - 400, W, 300);
       ctx.restore();
 
-      const [logoImg, heroImg] = await Promise.all([
+      const iso2 = (state.activeServer?.iso2 || "CN").toLowerCase();
+      const [logoImg, heroImg, flagImg] = await Promise.all([
         loadImg("./assets/earth-online-logo-dark.svg"),
-        loadImg("./assets/jojo-coco-digital-human.jpg")
+        loadImg("./assets/jojo-coco-digital-human.jpg"),
+        loadImg(`./assets/flags/${iso2}.svg`)
       ]);
       if (logoImg) {
         const lh = 34, lw = lh * (logoImg.naturalWidth / (logoImg.naturalHeight || 1));
-        ctx.drawImage(logoImg, (W - lw) / 2, 66, lw, lh);
+        ctx.drawImage(logoImg, (W - lw) / 2, 62, lw, lh);
       }
       ctx.textAlign = "center";
-      ctx.fillStyle = "rgba(241, 200, 139, 0.88)";
-      ctx.font = "400 17.5px -apple-system, 'PingFang SC', sans-serif";
-      ctx.fillText(getCohortSummaryLine(), W / 2, 134);
+      ctx.fillStyle = "rgba(241, 200, 139, 0.9)";
+      ctx.font = "400 18px -apple-system, 'PingFang SC', sans-serif";
+      const cnSum = computeChinaTrajectorySummary(state.records);
+      if (reportMode === "cn-report") {
+        ctx.fillText(`中国服务区偏离报告 · 轨迹侧写「${cnSum.title}」 · 主线重合度 ${cnSum.complianceRate}%`, W / 2, 128);
+      } else {
+        ctx.fillText(getCohortSummaryLine(), W / 2, 128);
+      }
 
       ctx.fillStyle = "rgba(156, 199, 238, 0.85)";
       ctx.font = "300 16px -apple-system, 'PingFang SC', sans-serif";
-      ctx.fillText(getTimelineCallbackText(), W / 2, 168);
+      ctx.fillText(getTimelineCallbackText(), W / 2, 162);
 
-      // JOJO & Xiao Coco Celestial Star-Ring Portrait
+      // Flag Ping-Pong Ball + JOJO & Xiao Coco Portrait
+      if (flagImg) {
+        const fx = W / 2 - 118, fy = 276, fr = 38;
+        ctx.save();
+        ctx.beginPath(); ctx.arc(fx, fy, fr, 0, Math.PI * 2); ctx.clip();
+        ctx.drawImage(flagImg, fx - fr * 1.25, fy - fr, fr * 2.5, fr * 2);
+        const fShade = ctx.createRadialGradient(fx - fr * 0.35, fy - fr * 0.35, 3, fx, fy, fr * 1.05);
+        fShade.addColorStop(0, "rgba(255,255,255,0.45)");
+        fShade.addColorStop(0.5, "rgba(255,255,255,0)");
+        fShade.addColorStop(1, "rgba(8,12,24,0.62)");
+        ctx.fillStyle = fShade; ctx.fillRect(fx - fr, fy - fr, fr * 2, fr * 2);
+        ctx.restore();
+        ctx.strokeStyle = "rgba(255,250,240,0.45)"; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.arc(fx, fy, fr, 0, Math.PI * 2); ctx.stroke();
+      }
       if (heroImg) {
-        const px = W / 2, py = 278, pr = 62;
+        const px = W / 2 + 26, py = 276, pr = 60;
         const glow = ctx.createRadialGradient(px, py, pr * 0.4, px, py, pr * 2.1);
         glow.addColorStop(0, "rgba(220, 198, 255, 0.30)");
         glow.addColorStop(0.5, "rgba(241, 200, 139, 0.12)");
         glow.addColorStop(1, "rgba(241, 200, 139, 0)");
-        ctx.fillStyle = glow;
-        ctx.beginPath(); ctx.arc(px, py, pr * 2.1, 0, Math.PI * 2); ctx.fill();
-
+        ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(px, py, pr * 2.1, 0, Math.PI * 2); ctx.fill();
         ctx.save();
         ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2); ctx.clip();
         ctx.drawImage(heroImg, px - pr, py - pr, pr * 2, pr * 2);
         ctx.restore();
-
-        ctx.strokeStyle = "rgba(241, 200, 139, 0.5)";
-        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = "rgba(241, 200, 139, 0.5)"; ctx.lineWidth = 1.6;
         ctx.beginPath(); ctx.arc(px, py, pr + 6, 0, Math.PI * 2); ctx.stroke();
-        ctx.save();
-        ctx.translate(px, py); ctx.rotate(-0.36); ctx.scale(1, 0.52);
-        ctx.strokeStyle = "rgba(255, 232, 194, 0.35)";
-        ctx.beginPath(); ctx.arc(0, 0, pr + 22, 0, Math.PI * 2); ctx.stroke();
-        ctx.restore();
       }
 
       const rewrittenCount = state.records.filter((r) => r.rewritten).length;
       const mirrorText = guide.mirrorLine(rewrittenCount, state.records.length, state.entryMode === "own", state.age);
       ctx.fillStyle = "#fcf7ee";
-      ctx.font = "400 28px 'Songti SC', 'STSong', Georgia, serif";
-      wrapLines(ctx, mirrorText, 650).forEach((line, idx) => ctx.fillText(line, W / 2, 408 + idx * 42));
+      ctx.font = "400 27px 'Songti SC', 'STSong', Georgia, serif";
+      wrapLines(ctx, mirrorText, 650).forEach((line, idx) => ctx.fillText(line, W / 2, 404 + idx * 40));
 
-      // Star nodes trajectory
-      const trackTop = 536;
+      // Undulating Trajectory Polyline on Poster (Dashed mainline + Warm diverging curve!)
+      const baseY = 588;
       const count = state.records.length;
       const marginX = count <= 3 ? 190 : (count === 4 ? 148 : 112);
-      ctx.strokeStyle = "rgba(245, 240, 230, 0.16)";
-      ctx.lineWidth = 1.2;
-      ctx.beginPath(); ctx.moveTo(marginX, trackTop); ctx.lineTo(W - marginX, trackTop); ctx.stroke();
-
-      state.records.forEach((rec, i) => {
+      ctx.save();
+      ctx.setLineDash([8, 8]);
+      ctx.strokeStyle = "rgba(245, 240, 230, 0.34)";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(marginX, baseY); ctx.lineTo(W - marginX, baseY); ctx.stroke();
+      ctx.setLineDash([]);
+      let drift = 0;
+      const pts = state.records.map((rec, i) => {
         const x = count === 1 ? W / 2 : marginX + i * ((W - marginX * 2) / (count - 1));
-        const y = trackTop;
-        const glowCol = rec.rewritten ? "245, 204, 135" : "215, 232, 255";
-        const g = ctx.createRadialGradient(x, y, 2, x, y, 36);
-        g.addColorStop(0, `rgba(${glowCol}, 0.85)`);
-        g.addColorStop(0.35, `rgba(${glowCol}, 0.28)`);
-        g.addColorStop(1, `rgba(${glowCol}, 0)`);
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 36, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = rec.rewritten ? "#f8d493" : "#eef6ff";
-        ctx.beginPath(); ctx.arc(x, y, rec.rewritten ? 10 : 8.5, 0, Math.PI * 2); ctx.fill();
-
-        ctx.fillStyle = "#f5f0e6";
-        ctx.font = "400 18.5px -apple-system, 'PingFang SC', sans-serif";
-        ctx.fillText(`${rec.age} 岁`, x, y + 46);
-        ctx.fillStyle = "rgba(245, 240, 230, 0.62)";
-        ctx.font = "300 15px -apple-system, 'PingFang SC', sans-serif";
-        wrapLines(ctx, rec.short, 118).slice(0, 2).forEach((sl, j) => ctx.fillText(sl, x, y + 76 + j * 22));
-        ctx.fillStyle = rec.rewritten ? "#f1c88b" : "rgba(205, 226, 250, 0.74)";
-        ctx.font = "400 14px -apple-system, 'PingFang SC', sans-serif";
-        ctx.fillText(rec.rewritten ? "改 · 改写" : (rec.forkBadge ? "叉 · 分叉" : "真 · 当年"), x, y + 130);
+        if (rec.pathKind === "fork" || rec.forkBadge) drift = Math.min(3, drift + 1);
+        const y = rec.pathKind === "scar" ? baseY - 14 : (baseY - drift * 28);
+        return { x, y, rec };
       });
+      ctx.strokeStyle = "#f1c88b"; ctx.lineWidth = 3;
+      ctx.beginPath();
+      pts.forEach((p, i) => {
+        if (i === 0) ctx.moveTo(p.x, p.y);
+        else {
+          const prev = pts[i - 1], mx = (prev.x + p.x) / 2;
+          ctx.bezierCurveTo(mx, prev.y, mx, p.y, p.x, p.y);
+        }
+      });
+      ctx.stroke();
+      pts.forEach(({ x, y, rec }) => {
+        ctx.fillStyle = rec.pathKind === "fork" || rec.rewritten ? "#f8d493" : "#eef6ff";
+        ctx.beginPath(); ctx.arc(x, y, 8.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#f5f0e6"; ctx.font = "400 18px -apple-system, 'PingFang SC', sans-serif";
+        ctx.fillText(`${rec.age} 岁`, x, baseY + 38);
+        ctx.fillStyle = "rgba(245, 240, 230, 0.68)"; ctx.font = "300 14.5px -apple-system, 'PingFang SC', sans-serif";
+        wrapLines(ctx, rec.short, 118).slice(0, 2).forEach((sl, j) => ctx.fillText(sl, x, baseY + 66 + j * 21));
+      });
+      ctx.restore();
+
+      if (reportMode === "cn-report" && cnSum.badges.length) {
+        ctx.fillStyle = "rgba(241, 200, 139, 0.86)";
+        ctx.font = "400 16.5px -apple-system, 'PingFang SC', sans-serif";
+        ctx.fillText(`过关徽章：${cnSum.badges.join(" · ")}`, W / 2, 718);
+      }
 
       // Transparent Luminous 5D Star Chart
       const cx = W / 2, cy = 960, rad = 158;
@@ -11329,17 +12092,17 @@ void main() {
       });
 
       const mbti = guide.computeMbti(state.records);
+      const poetic = MBTI_POETIC_RHYTHMS[mbti] || "星夜旅人";
       ctx.fillStyle = "rgba(245, 240, 230, 0.78)";
       ctx.font = "400 19px -apple-system, 'PingFang SC', sans-serif";
-      ctx.fillText(`游戏气息偏近 ${mbti} · 游戏规则与自我提问词汇`, W / 2, 1218);
+      ctx.fillText(`游戏气息偏近 ${mbti} · ${poetic}（游戏规则，非科学测量）`, W / 2, 1218);
 
-      // Optional "写给下一关的一句话" — ONLY printed when user explicitly checked the box!
       const nextNote = document.getElementById("next-level-input")?.value?.trim();
       const printNextNote = document.getElementById("next-level-on-poster")?.checked;
       if (nextNote && printNextNote) {
         ctx.fillStyle = "rgba(241, 200, 139, 0.92)";
         ctx.font = "400 21px 'Songti SC', 'STSong', Georgia, serif";
-        wrapLines(ctx, `写给下一关：「${nextNote}」`, 660).slice(0, 2).forEach((line, idx) => {
+        wrapLines(ctx, `下一关的新线：「${nextNote}」`, 660).slice(0, 2).forEach((line, idx) => {
           ctx.fillText(line, W / 2, 1284 + idx * 32);
         });
       }
@@ -11356,10 +12119,18 @@ void main() {
 
     document.getElementById("save-poster-btn").addEventListener("click", async () => {
       voice.playChime(659.25);
-      const dataUrl = await generateCinemaPoster();
+      const dataUrl = await generateCinemaPoster("mirror");
       posterPreviewImg.src = dataUrl;
       posterDownloadLink.href = dataUrl;
-      posterDownloadLink.download = `earth-online-${state.activeServer?.iso3 || "ball"}-${state.morningIndex === 0 ? "0700" : "0701"}.png`;
+      posterDownloadLink.download = `earth-online-${state.activeServer?.iso3 || "ball"}.png`;
+      posterVeil.classList.add("is-open");
+    });
+    saveCnReportBtn?.addEventListener("click", async () => {
+      voice.playChime(698.46);
+      const dataUrl = await generateCinemaPoster("cn-report");
+      posterPreviewImg.src = dataUrl;
+      posterDownloadLink.href = dataUrl;
+      posterDownloadLink.download = `earth-online-china-deviation-report.png`;
       posterVeil.classList.add("is-open");
     });
     document.getElementById("poster-close-btn").addEventListener("click", () => posterVeil.classList.remove("is-open"));
@@ -11371,7 +12142,7 @@ void main() {
       state.pendingWarningChoice = null;
       state.referenceRun = null;
       setBackdrop("");
-      [warningVeil, peekVeil, posterVeil, serversVeil, sourcesVeil, roadmapVeil, blueprintVeil, ch1PickVeil, ch1ProfileVeil].forEach((v) => v?.classList.remove("is-open"));
+      [warningVeil, peekVeil, posterVeil, serversVeil, sourcesVeil, roadmapVeil, blueprintVeil, ch1PickVeil, ch1ProfileVeil, ch2Veil, archiveVeil, seasonsVeil].forEach((v) => v?.classList.remove("is-open"));
       if (ch1YearsEl) ch1YearsEl.hidden = true;
       document.body.classList.remove("is-timeline-visual", "is-ch1-mode");
       morningField.set("");
@@ -11394,6 +12165,18 @@ void main() {
       startWorldviewPrologue,
       finishWorldview,
       openBlueprint: () => { renderBlueprint(); blueprintVeil.classList.add("is-open"); },
+      openChapter2: () => ch2Ctrl?.open(),
+      openArchive: (tab = "real") => archiveCtrl?.open(tab),
+      openSeasons: () => seasonsVeil?.classList.add("is-open"),
+      previewLotteryFlag: async (iso3) => {
+        if (!state.dataReady) await dataReadyPromise;
+        const srv = getServerByIso3(iso3);
+        if (!srv) throw new Error("Unknown ISO3: " + iso3);
+        state.entryMode = "random";
+        orbSea.grab(-1);
+        showLotteryResult(srv);
+        setAct("1");
+      },
       startCountryLife: async (iso3, morningIdx = 0) => {
         if (!state.dataReady) await dataReadyPromise;
         const srv = getServerByIso3(iso3);

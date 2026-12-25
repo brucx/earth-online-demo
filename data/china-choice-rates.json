@@ -624,7 +624,7 @@
         "evidence": "World Bank API v2 (SE.PRM.CMPT.ZS): countryiso3code=CHN, date=1990, value=106.013153076172"
       },
       "secondaryGrossEnrollPct": {
-        "value": 39.0,
+        "value": 39,
         "year": "1990",
         "indicatorId": "SE.SEC.ENRR",
         "indicatorNameZh": "中学毛入学率",
@@ -634,7 +634,7 @@
         "evidence": "World Bank API v2 (SE.SEC.ENRR): countryiso3code=CHN, date=1990, value=39.00248"
       },
       "tertiaryGrossEnrollPct": {
-        "value": 3.0,
+        "value": 3,
         "year": "1990",
         "indicatorId": "SE.TER.ENRR",
         "indicatorNameZh": "高等教育毛入学率",
@@ -654,7 +654,7 @@
         "evidence": "World Bank API v2 (SP.URB.TOTL.IN.ZS): countryiso3code=CHN, date=1990, value=26.1957015991211"
       },
       "internetUsersPct": {
-        "value": 0.0,
+        "value": 0,
         "year": "1990",
         "indicatorId": "IT.NET.USER.ZS",
         "indicatorNameZh": "互联网使用率",
@@ -790,7 +790,7 @@
         "evidence": "World Bank API v2 (SP.URB.TOTL.IN.ZS): countryiso3code=CHN, date=1993, value=27.9900760650635"
       },
       "internetUsersPct": {
-        "value": 0.0,
+        "value": 0,
         "year": "1993",
         "indicatorId": "IT.NET.USER.ZS",
         "indicatorNameZh": "互联网使用率",
@@ -842,7 +842,7 @@
         "evidence": "World Bank API v2 (SP.URB.TOTL.IN.ZS): countryiso3code=CHN, date=1994, value=28.5098037719727"
       },
       "internetUsersPct": {
-        "value": 0.0,
+        "value": 0,
         "year": "1994",
         "indicatorId": "IT.NET.USER.ZS",
         "indicatorNameZh": "互联网使用率",
@@ -894,7 +894,7 @@
         "evidence": "World Bank API v2 (SP.URB.TOTL.IN.ZS): countryiso3code=CHN, date=1995, value=29.0403804779053"
       },
       "internetUsersPct": {
-        "value": 0.0,
+        "value": 0,
         "year": "1995",
         "indicatorId": "IT.NET.USER.ZS",
         "indicatorNameZh": "互联网使用率",
@@ -1408,7 +1408,7 @@
         "evidence": "World Bank API v2 (SP.URB.TOTL.IN.ZS): countryiso3code=CHN, date=2007, value=45.8892440795898"
       },
       "internetUsersPct": {
-        "value": 16.0,
+        "value": 16,
         "year": "2007",
         "indicatorId": "IT.NET.USER.ZS",
         "indicatorNameZh": "互联网使用率",
@@ -2032,7 +2032,7 @@
         "evidence": "World Bank API v2 (SP.URB.TOTL.IN.ZS): countryiso3code=CHN, date=2024, value=65.8946980998325"
       },
       "internetUsersPct": {
-        "value": 92.0,
+        "value": 92,
         "year": "2024",
         "indicatorId": "IT.NET.USER.ZS",
         "indicatorNameZh": "互联网使用率",
@@ -2073,6 +2073,161 @@
         "fetchedDate": "2026-12-25",
         "evidence": "World Bank API v2 (IT.NET.USER.ZS): countryiso3code=CHN, date=2025, value=91.8"
       }
+    }
+  },
+  "moeTertiaryGrossEnrollByYear": {
+    "2008": {
+      "year": 2008,
+      "value": 23.3,
+      "unit": "%",
+      "sourceName": "教育部《2008年全国教育事业发展统计公报》",
+      "url": "http://www.moe.gov.cn/jyb_sjzl/sjzl_fztjgb/201002/t20100205_88488.html",
+      "fetchedDate": "2026-12-25",
+      "evidence": "。2008年全国各类高等教育总规模达到2907万人，高等教育毛入学率达到23.3%。 全国招收研究生44.64万人，比上年增加"
+    },
+    "2009": {
+      "year": 2009,
+      "value": 24.2,
+      "unit": "%",
+      "sourceName": "教育部《2009年全国教育事业发展统计公报》",
+      "url": "http://www.moe.gov.cn/srcsite/A03/s180/moe_633/201008/t20100803_93763.html",
+      "fetchedDate": "2026-12-25",
+      "evidence": "模持续增加。全国各类高等教育总规模达到2979万人，高等教育毛入学率达到24.2%。 全国招收研究生51.09万人，比上年增加"
+    },
+    "2010": {
+      "year": 2010,
+      "value": 26.5,
+      "unit": "%",
+      "sourceName": "教育部《2010年全国教育事业发展统计公报》",
+      "url": "http://www.moe.gov.cn/srcsite/A03/s180/moe_633/201203/t20120321_132634.html",
+      "fetchedDate": "2026-12-25",
+      "evidence": "育稳步发展。全国各类高等教育总规模达到3105万人，高等教育毛入学率达到26.5%。全国共有普通高等学校和成人高等学校2723"
+    },
+    "2011": {
+      "year": 2011,
+      "value": 26.9,
+      "unit": "%",
+      "sourceName": "教育部《2011年全国教育事业发展统计公报》",
+      "url": "http://www.moe.gov.cn/srcsite/A03/s180/moe_633/201208/t20120830_141305.html",
+      "fetchedDate": "2026-12-25",
+      "evidence": "高等教育 全国各类高等教育总规模达到3167万人，高等教育毛入学率达到26.9%。全国共有普通高等学校和成人高等学校2762"
+    },
+    "2012": {
+      "year": 2012,
+      "value": 30,
+      "unit": "%",
+      "sourceName": "教育部《2012年全国教育事业发展统计公报》",
+      "url": "http://www.moe.gov.cn/srcsite/A03/s180/moe_633/201308/t20130816_155798.html",
+      "fetchedDate": "2026-12-25",
+      "evidence": "高等教育 全国各类高等教育总规模达到3325万人，高等教育毛入学率达到30%。全国共有普通高等学校和成人高等学校2790"
+    },
+    "2013": {
+      "year": 2013,
+      "value": 34.5,
+      "unit": "%",
+      "sourceName": "教育部《2013年全国教育事业发展统计公报》",
+      "url": "http://www.moe.gov.cn/srcsite/A03/s180/moe_633/201407/t20140704_171144.html",
+      "fetchedDate": "2026-12-25",
+      "evidence": "等教育 全国各类高等教育在学总规模达到3460万人，高等教育毛入学率达到34.5%。全国共有普通高等学校和成人高等学校2788"
+    },
+    "2014": {
+      "year": 2014,
+      "value": 37.5,
+      "unit": "%",
+      "sourceName": "教育部《2014年全国教育事业发展统计公报》",
+      "url": "http://www.moe.gov.cn/srcsite/A03/s180/moe_633/201508/t20150811_199589.html",
+      "fetchedDate": "2026-12-25",
+      "evidence": "等教育 全国各类高等教育在学总规模达到3559万人，高等教育毛入学率达到37.5%。全国共有普通高等学校和成人高等学校2824"
+    },
+    "2015": {
+      "year": 2015,
+      "value": 40,
+      "unit": "%",
+      "sourceName": "教育部《2015年全国教育事业发展统计公报》（央广网全文转载）",
+      "url": "http://edu.cnr.cn/list/20160707/t20160707_522608099.shtml",
+      "fetchedDate": "2026-12-25",
+      "evidence": "2015年高等教育毛入学率达40% 在学3647万人_央广网 .wh690{w"
+    },
+    "2016": {
+      "year": 2016,
+      "value": 42.7,
+      "unit": "%",
+      "sourceName": "教育部《2016年全国教育事业发展统计公报》",
+      "url": "http://www.moe.gov.cn/jyb_sjzl/sjzl_fztjgb/201707/t20170710_309042.html",
+      "fetchedDate": "2026-12-25",
+      "evidence": "等教育 全国各类高等教育在学总规模达到3699万人，高等教育毛入学率达到42.7%。全国共有普通高等学校和成人高等学校2880"
+    },
+    "2017": {
+      "year": 2017,
+      "value": 45.7,
+      "unit": "%",
+      "sourceName": "教育部《2017年全国教育事业发展统计公报》",
+      "url": "http://www.moe.gov.cn/jyb_sjzl/sjzl_fztjgb/201807/t20180719_343508.html",
+      "fetchedDate": "2026-12-25",
+      "evidence": "各类高等教育在学总规模 [16] 达到3779万人，高等教育毛入学率达到45.7%。全国共有普通高等学校2631所（含独立学院"
+    },
+    "2018": {
+      "year": 2018,
+      "value": 48.1,
+      "unit": "%",
+      "sourceName": "教育部《2018年全国教育事业发展统计公报》",
+      "url": "http://www.moe.gov.cn/jyb_sjzl/sjzl_fztjgb/201907/t20190724_392041.html",
+      "fetchedDate": "2026-12-25",
+      "evidence": "各类高等教育在学总规模 [18] 达到3833万人，高等教育毛入学率达到48.1%。全国共有普通高等学校2663所(含独立学院"
+    },
+    "2019": {
+      "year": 2019,
+      "value": 51.6,
+      "unit": "%",
+      "sourceName": "教育部《2019年全国教育事业发展统计公报》",
+      "url": "https://jp.china-embassy.gov.cn/jbwzlmnew/sgkxnew/202005/t20200525_9431077.htm",
+      "fetchedDate": "2026-12-25",
+      "evidence": "国各类高等教育在学总规模 [18] 4002 万人，高等教育毛入学率 51.6% 。全国共有普通高等学校 2688 所 ("
+    },
+    "2020": {
+      "year": 2020,
+      "value": 54.4,
+      "unit": "%",
+      "sourceName": "教育部《2020年全国教育事业发展统计公报》",
+      "url": "http://www.moe.gov.cn/jyb_sjzl/sjzl_fztjgb/202108/t20210827_555004.html",
+      "fetchedDate": "2026-12-25",
+      "evidence": "规模 [18] 4183万人，比上年增加181万人。高等教育毛入学率54.4%，比上年增加2.8个百分点。普通高等学校校均"
+    },
+    "2021": {
+      "year": 2021,
+      "value": 57.8,
+      "unit": "%",
+      "sourceName": "教育部《2021年全国教育事业发展统计公报》",
+      "url": "http://www.moe.gov.cn/jyb_sjzl/sjzl_fztjgb/202209/t20220914_660850.html",
+      "fetchedDate": "2026-12-25",
+      "evidence": "规模 [25] 4430万人，比上年增加247万人。高等教育毛入学率57.8%，比上年提高3.4个百分点。普通本科学校校均"
+    },
+    "2022": {
+      "year": 2022,
+      "value": 59.6,
+      "unit": "%",
+      "sourceName": "教育部《2022年全国教育事业发展统计公报》",
+      "url": "http://www.moe.gov.cn/jyb_sjzl/sjzl_fztjgb/202307/t20230705_1067278.html",
+      "fetchedDate": "2026-12-25",
+      "evidence": "规模 [25] 4655万人，比上年增加225万人。高等教育毛入学率59.6%，比上年提高1.8个百分点。普通本科学校校均"
+    },
+    "2023": {
+      "year": 2023,
+      "value": 60.2,
+      "unit": "%",
+      "sourceName": "教育部《2023年全国教育事业发展统计公报》",
+      "url": "http://www.moe.gov.cn/jyb_sjzl/sjzl_fztjgb/202410/t20241024_1159002.html",
+      "fetchedDate": "2026-12-25",
+      "evidence": "] 4763.19万人，比上年增加108.11万人。高等教育毛入学率60.2%，比上年提高0.6个百分点。普通本科学校校均"
+    },
+    "2024": {
+      "year": 2024,
+      "value": 60.8,
+      "unit": "%",
+      "sourceName": "教育部《2024年全国教育事业发展统计公报》",
+      "url": "http://www.moe.gov.cn/jyb_sjzl/sjzl_fztjgb/202506/t20250611_1193760.html",
+      "fetchedDate": "2026-12-25",
+      "evidence": "5.90%，高中阶段毛入学率 [5] 92.00%，高等教育毛入学率60.80%。 二、学前教育 全国共有幼儿园25.33万"
     }
   }
 }
